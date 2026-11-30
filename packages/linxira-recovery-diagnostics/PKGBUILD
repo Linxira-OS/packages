@@ -42,5 +42,7 @@ check() {
 package() {
   cd "$srcdir/$pkgname-$_commit"
   python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 data/org.linxira.RecoveryDiagnostics.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.linxira.RecoveryDiagnostics.svg"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
