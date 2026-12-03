@@ -83,16 +83,26 @@ repo = "Linxira-OS/linxira-wiki"
 package = "linxira-zeta-c-bin"
 repo = "Linxira-OS/linxira-zeta"
 mode = "assets"
+# Zetacode line only. Do not let v19.* upstream tags (or component releases)
+# select a different release than the one that owns zeta-cli-linux-x64.
+tag_pattern = '^v1\.[0-9]+\.[0-9]+$'
 
 [[track]]
 package = "linxira-zeta-ide"
 repo = "Linxira-OS/linxira-zeta"
 mode = "assets"
+# Transitional pin: the last Zetacode release that carried zeta-ide-linux-x64
+# in the root release. Switch to zetaide-v* only after a rebuilt
+# zetaide-v1.5.21 release exists; until then a root 1.5.21 bump has no IDE asset.
+tag_pattern = '^v1\.5\.20$'
 
 [[track]]
 package = "linxira-zeta-terminal"
 repo = "Linxira-OS/linxira-zeta"
 mode = "assets"
+# Independent Terminal release; the package is optional and still expects the
+# older AppImage, so it skips until that artifact family is reconciled.
+tag_pattern = '^zeta-terminal-v[0-9]+\.[0-9]+\.[0-9]+$'
 
 [[track]]
 package = "linxira-hooks"

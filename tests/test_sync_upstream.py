@@ -71,8 +71,10 @@ class FakeGitHub:
         self.shas = shas
         self.calls = 0
 
-    def latest_release(self, repo):
+    def latest_release(self, repo, tag_pattern=None):
         self.calls += 1
+        if tag_pattern and not __import__("re").fullmatch(tag_pattern, self.tag):
+            return None
         return (self.tag, self.commit)
 
     def release_asset_sha(self, repo, tag, asset_name):
@@ -117,6 +119,25 @@ class ScanOneTests(unittest.TestCase):
         self.assertEqual("bump", row["status"])
         self.assertFalse(row["applied"])
         self.assertIn("未写入", mod.render_report([row]))
+
+    def test_assets_bump_accepts_component_tag_prefix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pkgbuild = pathlib.Path(tmp) / "PKGBUILD"
+            pkgbuild.write_text(
+                MULTI_ASSET_PKGBUILD.replace("linxira-zeta-c-bin", "linxira-zeta-ide"),
+                encoding="utf-8",
+            )
+            row = mod.scan_one(
+                FakeGitHub(tag="zetaide-v1.5.21"),
+                "linxira-zeta-ide",
+                "Linxira-OS/linxira-zeta",
+                pkgbuild,
+                True,
+                mode="assets",
+                tag_pattern=r"^zetaide-v[0-9]+\.[0-9]+\.[0-9]+$",
+            )
+        self.assertEqual("bump", row["status"])
+        self.assertEqual("1.5.21", row["new_pkgver"])
 
     def test_codeload_bump_row_keeps_commit_note(self):
         with tempfile.TemporaryDirectory() as tmp:

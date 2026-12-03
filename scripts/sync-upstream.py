@@ -116,8 +116,26 @@ class GitHub:
         except urllib.error.HTTPError as e:
             return e.code, e.read()
 
-    def latest_release(self, repo: str) -> tuple[str, str] | None:
-        """返回 (tag, 该 tag 指向的 commit SHA)；无正式 release 时 None。"""
+    def latest_release(self, repo: str, tag_pattern: str | None = None) -> tuple[str, str] | None:
+        """返回 (tag, 该 tag 指向的 commit SHA)；无正式 release 时 None。
+
+        独立发布线（zetaide / Terminal）不能用 releases/latest：Zeta 主仓的
+        最新 release 可能是另一条线。按 tag_pattern 过滤正式 release，选第一条。
+        """
+        if tag_pattern:
+            status, body = self._get(
+                f"{API_BASE}/repos/{_repo_path(repo)}/releases?per_page=100"
+            )
+            if status != 200:
+                raise RuntimeError(f"{repo}: releases HTTP {status}: {body[:200]!r}")
+            pattern = re.compile(tag_pattern)
+            for release in json.loads(body):
+                if release.get("draft") or release.get("prerelease"):
+                    continue
+                tag = release.get("tag_name", "")
+                if pattern.fullmatch(tag):
+                    return tag, self.commit_of(repo, tag)
+            return None
         status, body = self._get(f"{API_BASE}/repos/{_repo_path(repo)}/releases/latest")
         if status == 404:
             return None
@@ -333,6 +351,7 @@ def load_track(config: Path, only: str | None) -> list[dict]:
             "repo": t["repo"],
             "mode": t.get("mode", "codeload"),
             "asset": t.get("asset", ""),
+            "tag_pattern": t.get("tag_pattern"),
         })
     if only:
         track = [t for t in track if t["package"] == only]
@@ -341,22 +360,31 @@ def load_track(config: Path, only: str | None) -> list[dict]:
     return track
 
 
+def release_version(tag: str) -> str:
+    """`v1.5.21` / `zetaide-v1.5.21` / `zeta-terminal-v1.5.21` -> `1.5.21`."""
+    return tag.rsplit("v", 1)[-1]
+
+
 def scan_one(gh: GitHub, package: str, repo: str, pkgbuild: Path,
-             write: bool, mode: str = "codeload") -> dict:
+             write: bool, mode: str = "codeload",
+             tag_pattern: str | None = None) -> dict:
     """扫描一个包并（可选）写入 bump。返回结果行；异常转成 error 行。"""
     row: dict = {"package": package, "repo": repo}
     try:
         if not pkgbuild.exists():
             raise FileNotFoundError(f"{pkgbuild} 不存在")
         text = pkgbuild.read_text(encoding="utf-8")
-        rel = gh.latest_release(repo)
+        rel = gh.latest_release(repo, tag_pattern)
         if rel is None:
-            row.update(status="skip", reason="上游无正式 release")
+            reason = "上游无正式 release"
+            if tag_pattern:
+                reason = f"上游无匹配 {tag_pattern} 的正式 release"
+            row.update(status="skip", reason=reason)
             return row
 
         tag, commit = rel
         if mode == "assets":
-            ver = tag[1:] if tag[:1] in ("v", "V") else tag
+            ver = release_version(tag)
             if not ver[:1].isdigit():
                 row.update(status="skip",
                            reason=f"release tag `{tag}` 不是版本号")
@@ -387,7 +415,7 @@ def scan_one(gh: GitHub, package: str, repo: str, pkgbuild: Path,
                        applied=bool(info), **(info or {}))
             return row
         # 版本防线：只认 vX.Y.Z / 数字开头的 tag，test-20260804 之类直接跳过
-        ver = tag[1:] if tag[:1] in ("v", "V") else tag
+        ver = release_version(tag)
         if not ver[:1].isdigit():
             row.update(status="skip",
                        reason=f"release tag `{tag}` 不是版本号，请在上游打规范 tag")
@@ -454,7 +482,7 @@ def main() -> int:
     gh = GitHub(os.environ.get("GITHUB_TOKEN") or None)
     rows = [scan_one(gh, t["package"], t["repo"],
                      PKGDIR / t["package"] / "PKGBUILD", args.write,
-                     mode=t["mode"])
+                     mode=t["mode"], tag_pattern=t["tag_pattern"])
             for t in load_track(CONFIG_PATH, args.package)]
 
     for r in rows:
