@@ -9,13 +9,15 @@
 # pacman transaction from mixing suite releases.
 
 pkgname=linxira-zeta
-pkgver=1.5.15
+pkgver=1.5.21
 pkgrel=1
 pkgdesc='Linxira Zeta suite: zetacode, zetaide and Zeta Terminal'
 arch=('any')
 url='https://github.com/Linxira-OS/linxira-zeta'
 license=('MIT')
-depends=('linxira-zeta-c-bin>=1.5.15' 'linxira-zeta-ide>=1.5.15')
+# c-bin follows the 1.5.21 Zetacode release. The IDE remains on the last
+# root-release component (1.5.20) until a rebuilt zetaide-v1.5.21 exists.
+depends=('linxira-zeta-c-bin>=1.5.21' 'linxira-zeta-ide>=1.5.20')
 optdepends=('linxira-zeta-terminal: Zeta Terminal (AppImage/pacman)')
 # Old surfaces this name replaces on pacman -Syu. `linxira-zeta` itself is the
 # same package id, so the old desktop payload is removed by the normal upgrade.
