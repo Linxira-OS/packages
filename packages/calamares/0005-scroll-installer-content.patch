@@ -1,0 +1,54 @@
+From: Linxira OS <admin@linxira.org>
+Subject: [PATCH] Keep installer content scrollable on small screens
+
+The navigation panel lives outside ViewManager::centralWidget().  On small
+displays, page minimum sizes can make the window taller than the screen and
+push Back/Next/Install off-screen.  Put the central widget in a QScrollArea
+so page content can scroll while the navigation row stays visible.
+
+Reset the vertical scroll position when the current step changes so a new
+page starts at the top.
+---
+ src/calamares/CalamaresWindow.cpp | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/src/calamares/CalamaresWindow.cpp b/src/calamares/CalamaresWindow.cpp
+--- a/src/calamares/CalamaresWindow.cpp
++++ b/src/calamares/CalamaresWindow.cpp
+@@ -27,6 +27,7 @@
+ #include <QApplication>
+ #include <QBoxLayout>
+ #include <QCloseEvent>
++#include <QFrame>
+ #if QT_VERSION < QT_VERSION_CHECK( 6, 0, 0 )
+ #include <QDesktopWidget>
+ #endif
+@@ -39,6 +40,8 @@
+ #include <QQuickItem>
+ #include <QQuickWidget>
+ #endif
++#include <QScrollArea>
++#include <QScrollBar>
+ #include <QTreeView>
+ 
+ static QSize
+@@ -487,7 +490,18 @@
+     // .. note that the bottom is mirrored wrt. the top
+     insertIf( contentsLayout, PanelSide::Top, sideBox, branding->sidebarSide() );
+     insertIf( contentsLayout, PanelSide::Top, navigation, branding->navigationSide() );
+-    contentsLayout->addWidget( m_viewManager->centralWidget() );
++    // Keep page content scrollable while navigation stays outside the
++    // scroll area, so Back/Next/Install remain reachable on small screens.
++    QScrollArea* contentScroll = new QScrollArea( baseWidget );
++    contentScroll->setObjectName( "contentScroll" );
++    contentScroll->setFrameShape( QFrame::NoFrame );
++    contentScroll->setWidgetResizable( true );
++    contentScroll->setWidget( m_viewManager->centralWidget() );
++    contentsLayout->addWidget( contentScroll );
++    connect( m_viewManager,
++             &Calamares::ViewManager::currentStepChanged,
++             contentScroll,
++             [ contentScroll ]() { contentScroll->verticalScrollBar()->setValue( 0 ); } );
+     insertIf( contentsLayout, PanelSide::Bottom, navigation, branding->navigationSide() );
+     insertIf( contentsLayout, PanelSide::Bottom, sideBox, branding->sidebarSide() );
+ 
