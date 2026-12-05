@@ -1,7 +1,7 @@
 # Maintainer: Linxira OS <admin@linxira.org>
 
 pkgname=linxira-component-manager
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc='Nested capability bundle and component manager for Linxira OS'
 arch=('any')
@@ -12,9 +12,9 @@ depends=('python' 'pyside6' 'polkit' 'linxira-catalog' 'linxira-components')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('appstream' 'desktop-file-utils')
 
-_commit=7276a5562073b0ca73dd50a4c46280f0f795bee6
+_commit=7bdbceec672d653c81a3c96b36c2fa8daf5cc7d1
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
-sha256sums=('c5641939417ea986a5172508714dbaf9864f838e810b32cc9e7e06649c41e61c')
+sha256sums=('0109ab0a553da7da95e677409359fea713bad32431f9b1e388a15234a6a8ded5')
 
 build() {
   cd "$srcdir/$pkgname-$_commit"

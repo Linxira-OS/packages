@@ -1,7 +1,7 @@
 # Maintainer: Linxira OS <admin@linxira.org>
 
 pkgname=linxira-wiki
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Official Linxira OS system handbook, readable by humans and AI agents'
 arch=('any')
@@ -12,7 +12,7 @@ depends=('bash' 'coreutils' 'grep')
 optdepends=('mkdocs: build the human-readable site from the same sources')
 makedepends=('git')
 
-_commit=32405051ad5ab31876acc37ca4aa9c192de08eb9
+_commit=372aad19edce68c16941e0a2359edb95e892993d
 source=("$pkgname::git+$url.git#commit=$_commit")
 sha256sums=('SKIP')
 

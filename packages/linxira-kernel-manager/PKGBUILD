@@ -1,7 +1,7 @@
 # Maintainer: Linxira OS <admin@linxira.org>
 
 pkgname=linxira-kernel-manager
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Fixed-policy kernel, boot, and initramfs reporting for Linxira OS'
 arch=('any')
@@ -13,9 +13,9 @@ makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel
 checkdepends=('appstream' 'desktop-file-utils')
 optdepends=('dkms: report exact per-kernel DKMS module status')
 
-_commit=203a02b58a1296ec7f191884e2d3657c7716ea9c
+_commit=3301caf10b1358e0c1027efc55d0754f957392a4
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
-sha256sums=('8931254fe7d4dbed8658f76e7decc8e40c0d45cfa3c51c5544ff8c0c68e608d1')
+sha256sums=('60fffc119b27370b03935d522811d926b437b528e50df0ed9ceed2fbbd4f4b13')
 
 build() {
   cd "$srcdir/$pkgname-$_commit"

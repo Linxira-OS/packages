@@ -1,7 +1,7 @@
 # Maintainer: Linxira OS <admin@linxira.org>
 
 pkgname=linxira-recovery-diagnostics
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='Read-only recovery readiness, repair planning, and support bundles for Linxira OS'
 arch=('any')
@@ -20,9 +20,9 @@ optdepends=(
   'timeshift: inspect snapshot configuration and inventory'
 )
 
-_commit=77f60a7b7fec934ac9007916501896caa058c236
+_commit=ed89270a23ee2637f9e932217de0982cfb959e98
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
-sha256sums=('0ba34b5d773012b328f041806c6096932a6c9e2cbb3298466a9b6e6fc5052b60')
+sha256sums=('918910e73abbadbfc4178d4751f48fb91b24914a21299271910b721483bee7ed')
 
 build() {
   cd "$srcdir/$pkgname-$_commit"

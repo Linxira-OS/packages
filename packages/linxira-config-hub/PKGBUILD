@@ -1,7 +1,7 @@
 # Maintainer: Linxira OS <admin@linxira.org>
 
 pkgname=linxira-config-hub
-pkgver=2.6.6
+pkgver=2.6.7
 pkgrel=1
 pkgdesc='Configuration and diagnostics CLI for Linxira OS'
 arch=('any')
@@ -27,9 +27,9 @@ optdepends=(
 )
 checkdepends=('python' 'desktop-file-utils')
 
-_commit=f88e4405aee7a4305bc6ce78e1d6d39c352f8c7a
+_commit=05a0586d421b50fdcfc4d75e98a06ec84ec7ddbf
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
-sha256sums=('eb2c86f85e529a70c6e8b685e3e0011be70c077669c32ae32a5ae8d67dc81096')
+sha256sums=('b166d66e9ba7cb188a9cc4d6dc987d006fde1486506d78ea20d12e782eae6a1f')
 
 check() {
   cd "$srcdir/$pkgname-$_commit"
