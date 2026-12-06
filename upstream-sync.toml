@@ -100,8 +100,9 @@ tag_pattern = '^v1\.5\.20$'
 package = "linxira-zeta-terminal"
 repo = "Linxira-OS/linxira-zeta"
 mode = "assets"
-# Independent Terminal release; the package is optional and still expects the
-# older AppImage, so it skips until that artifact family is reconciled.
+# Independent Terminal release. The package consumes the AppImage, desktop
+# entry and PNG icon from the same tag; the suite meta package depends on it,
+# so a missing asset fails the zeta-stack build rather than silently skipping.
 tag_pattern = '^zeta-terminal-v[0-9]+\.[0-9]+\.[0-9]+$'
 
 [[track]]

@@ -15,6 +15,19 @@ in [`docs/MAINTAINER_HANDOFF.md`](docs/MAINTAINER_HANDOFF.md).
 - `.github/workflows/packages.yml`: isolated Arch container build, signing,
   `repo-add`, and GitHub Pages deployment
 
+## Zeta suite
+
+`linxira-zeta` is the dependency-only suite meta package. It installs no files;
+it depends on `linxira-zeta-c-bin` (`zetacode`), `linxira-zeta-ide`
+(`zetaide`) and `linxira-zeta-terminal` (`zeta-terminal`). Terminal is a hard
+dependency, not an optdepend: `pacman -S linxira-zeta` must never produce a
+desktop install without the terminal.
+
+`linxira-zeta-terminal` consumes the independent `zeta-terminal-v*` release
+assets: the Linux AppImage plus the stable `.desktop` and PNG icon. A missing
+Terminal asset fails the `zeta-stack` build instead of publishing a suite that
+cannot satisfy its dependency.
+
 ## Trust model
 
 Every source package is pinned to a Git commit or immutable source archive.
@@ -136,13 +149,17 @@ official upstream releases:
 - `scripts/sync-upstream.py`: reads GitHub `releases/latest` for every tracked
   repository, skips draft/prerelease releases and non-version tags, rewrites
   `pkgver` / `_commit` / the matching `sha256sums` entry, resets `pkgrel=1`
-  on version changes. Entries with `mode = "assets"` (the Zeta suite) instead
-  repack release assets: every `source` entry's checksum is refreshed from
-  the release's `SHA256SUMS.txt`, and same-version checksum drift (upstream
-  re-upload) bumps `pkgrel`. Run it locally in check mode with
-  `python3 scripts/sync-upstream.py`.
-- `.github/workflows/auto-bump.yml`: cron (`0 20 * * *` UTC) plus manual
-  dispatch; opens one grouped bump PR when pins lag behind releases.
+  on version changes. Entries with `mode = "assets"` repack release assets:
+  every `source` entry's checksum is refreshed from the release's
+  `SHA256SUMS.txt`, and same-version checksum drift (upstream re-upload) bumps
+  `pkgrel`. Run it locally in check mode with `python3 scripts/sync-upstream.py`.
+- `scripts/sync-zeta-suite.py`: derives the `linxira-zeta` meta version from
+  the newest component and rewrites its three exact `depends` pins after the
+  component sync. A missing component still fails the package build; the meta
+  itself always matches the checked-in component PKGBUILDs.
+- `.github/workflows/auto-bump.yml`: cron (`0 20 * * *` UTC), manual dispatch,
+  or the Terminal release's `notify-sync.yml` call; opens one grouped bump PR
+  when pins or the suite lag behind releases.
 
 Merge bump PRs with **squash merge** so the commit subject keeps the
 `chore(bump)` marker: that marker auto-triggers the signing and publishing

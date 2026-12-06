@@ -121,6 +121,22 @@ if [[ -f packages/linxira-gaming-manager/PKGBUILD ]]; then
   fi
 fi
 
+if [[ -f packages/linxira-zeta/PKGBUILD ]]; then
+  grep -Eq "linxira-zeta-terminal(>=|=)1\.5" packages/linxira-zeta/PKGBUILD
+  if grep -q '^optdepends=.*linxira-zeta-terminal' packages/linxira-zeta/PKGBUILD; then
+    echo "linxira-zeta must depend on linxira-zeta-terminal, not mark it optional" >&2
+    exit 1
+  fi
+fi
+
+if [[ -f packages/linxira-zeta-terminal/PKGBUILD ]]; then
+  grep -q 'zeta-terminal-v${pkgver}/linxira-zeta-terminal-linux-x64-${pkgver}.AppImage' \
+    packages/linxira-zeta-terminal/PKGBUILD
+  grep -q 'Icon=linxira-zeta-terminal' packages/linxira-zeta-terminal/PKGBUILD
+  grep -q '/usr/share/icons/hicolor/256x256/apps/linxira-zeta-terminal.png' \
+    packages/linxira-zeta-terminal/PKGBUILD
+fi
+
 # 通用结构校验：语法 + 固定源(_commit)格式 + 校验和完整
 for package in packages/*/PKGBUILD; do
   bash -n "$package"

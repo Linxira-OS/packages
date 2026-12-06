@@ -196,6 +196,19 @@ class AssetsChecksumTests(unittest.TestCase):
         self.assertFalse(row.get("applied"))
 
 
+class TerminalAssetTests(unittest.TestCase):
+    def test_terminal_package_consumes_appimage_and_desktop_assets(self):
+        text = (ROOT / "packages" / "linxira-zeta-terminal" / "PKGBUILD").read_text()
+        self.assertEqual(
+            [
+                "linxira-zeta-terminal-linux-x64-1.5.23.AppImage",
+                "linxira-zeta-terminal.desktop",
+                "linxira-zeta-terminal.png",
+            ],
+            mod.source_asset_names(text, "1.5.23"),
+        )
+
+
 class ReportTests(unittest.TestCase):
     def test_every_status_renders(self):
         rows = [
