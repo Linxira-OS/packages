@@ -125,7 +125,7 @@ jobs:
     # [linxira-zeta] pacman 仓库: 构建->签名->repo-add->上传到本仓库滚动 Release 资产。
     # 绕开 linxira-packages git 的 100MB 限制(GitHub Release 资产上限 2GB);
     # pacman Server 指向 releases/download/zeta-repo(固定 tag, 不随最新 release 漂移)。
-    # 可选件(CLI/IDE)上游缺资产时自动跳过; 完整版(linxira-zeta)构建失败则 job 失败。
+    # 完整版的硬依赖(CLI/IDE/Terminal)缺资产或构建失败时, 整个 job 失败。
     needs: [boundaries]
     runs-on: ubuntu-24.04
     permissions:
@@ -145,20 +145,13 @@ jobs:
               export SRCDEST=/tmp/srcdest
               install -d -o builder -g builder "$SRCDEST"
               # 完整版的硬依赖: 缺任一组件都不能发布一个装不上的 suite meta。
-              for pkg in linxira-zeta-c-bin linxira-zeta-ide; do
+              # Terminal is a hard suite dependency (ADR-0124): a missing
+              # MyGo payload must fail the run instead of shipping a meta
+              # package that cannot install.
+              for pkg in linxira-zeta-c-bin linxira-zeta-ide linxira-zeta-terminal; do
                 chown -R builder:builder packages/$pkg
                 su builder -c "cd packages/$pkg && makepkg --syncdeps --noconfirm --clean --cleanbuild"
                 echo "BUILT: $pkg"
-              done
-              # Terminal 仍是 optdepends; AppImage 资产未对齐前允许跳过。
-              for pkg in linxira-zeta-terminal; do
-                chown -R builder:builder packages/$pkg
-                if su builder -c "cd packages/$pkg && makepkg --syncdeps --noconfirm --clean --cleanbuild"; then
-                  echo "BUILT: $pkg"
-                else
-                  rm -f packages/$pkg/*.pkg.tar.zst
-                  echo "SKIP: $pkg (source asset unavailable)"
-                fi
               done
               # 完整版是仓库的主产物: 构建失败必须让整个 job 失败, 不能静默跳过
               chown -R builder:builder packages/linxira-zeta

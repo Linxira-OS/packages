@@ -100,8 +100,8 @@ tag_pattern = '^v1\.5\.20$'
 package = "linxira-zeta-terminal"
 repo = "Linxira-OS/linxira-zeta"
 mode = "assets"
-# Independent Terminal release; the package is optional and still expects the
-# older AppImage, so it skips until that artifact family is reconciled.
+# Independent Terminal release; the package consumes the MyGo tar.zst
+# (ADR-0124) and is a hard dependency of the suite meta.
 tag_pattern = '^zeta-terminal-v[0-9]+\.[0-9]+\.[0-9]+$'
 
 [[track]]
@@ -113,4 +113,5 @@ package = "linxira-kernel-manager"
 repo = "Linxira-OS/linxira-kernel-manager"
 
 # linxira-zeta is now the suite meta package (no upstream asset). Its version
-# moves with the Zeta release line, not an upstream desktop tarball.
+# moves with the Zeta release line, not an upstream desktop tarball. Its hard
+# dependencies pin c-bin, IDE and Terminal to their built versions.

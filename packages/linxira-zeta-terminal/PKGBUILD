@@ -1,44 +1,42 @@
 # Maintainer: Linxira OS <admin@linxira.org>
-# Release-asset repackage: the AppImage is built from terminal/ on the Zeta
-# release line. Until that asset exists, zeta-stack skips this package.
+# Release-asset repackage of the MyGo host (ADR-0124). The payload carries the
+# Go host, the renderer/wavesrv dist, and a matching zetacode CLI; GTK4 and
+# WebKitGTK 6.0 come from the system. No Electron and no AppImage.
 pkgname=linxira-zeta-terminal
-pkgver=1.5.15
+pkgver=1.5.25
 pkgrel=1
-pkgdesc='Zeta Terminal — TSP presentation surface for Linxira Zeta'
+pkgdesc='Zeta Terminal — TSP presentation surface for Linxira Zeta (MyGo host)'
 arch=('x86_64')
 url='https://github.com/Linxira-OS/linxira-zeta'
 license=('Apache-2.0')
-depends=('fuse2')
+depends=('gtk4' 'webkitgtk-6.0')
 provides=('zeta-terminal')
 conflicts=('waveterm')
-source=("linxira-zeta-terminal-${pkgver}-linux-x64.AppImage::https://github.com/Linxira-OS/linxira-zeta/releases/download/v${pkgver}/linxira-zeta-terminal-${pkgver}-linux-x64.AppImage")
-sha256sums=('SKIP')
+source=(
+  "linxira-zeta-terminal-linux-x64-${pkgver}.tar.zst::https://github.com/Linxira-OS/linxira-zeta/releases/download/zeta-terminal-v${pkgver}/linxira-zeta-terminal-linux-x64-${pkgver}.tar.zst"
+  "linxira-zeta-terminal.desktop::https://github.com/Linxira-OS/linxira-zeta/releases/download/zeta-terminal-v${pkgver}/linxira-zeta-terminal.desktop"
+  "linxira-zeta-terminal.png::https://github.com/Linxira-OS/linxira-zeta/releases/download/zeta-terminal-v${pkgver}/linxira-zeta-terminal.png"
+)
+sha256sums=('192022de97e86a5020314f1907129f984d90e9cbd4a3c7079757f24ce54171ba'
+            '37876960d6a4887ad1d84bd97a8800d8f6deea76712ba8683306105148326ed3'
+            'b6dc99c2d7e482ccd67f03bbb45014ce297b8311a3f1b256ee93a1edfd8318a2')
 
 check() {
-  head -c 4 "$srcdir/linxira-zeta-terminal-${pkgver}-linux-x64.AppImage" | grep -q $'\x7fELF'
+  head -c 4 "$srcdir/zeta-terminal" | grep -q $'\x7fELF'
 }
 
 package() {
   install -d "$pkgdir/opt/linxira-zeta-terminal"
-  install -Dm755 "$srcdir/linxira-zeta-terminal-${pkgver}-linux-x64.AppImage" \
-    "$pkgdir/opt/linxira-zeta-terminal/zeta-terminal.AppImage"
+  cp -a "$srcdir/zeta-terminal" "$srcdir/zetacode" "$srcdir/dist" \
+    "$srcdir/LICENSE" "$srcdir/NOTICE" "$srcdir/THIRD-PARTY-NOTICES.txt" \
+    "$pkgdir/opt/linxira-zeta-terminal/"
+
   install -d "$pkgdir/usr/bin"
-  ln -s /opt/linxira-zeta-terminal/zeta-terminal.AppImage "$pkgdir/usr/bin/zeta-terminal"
+  ln -s /opt/linxira-zeta-terminal/zeta-terminal "$pkgdir/usr/bin/zeta-terminal"
 
-  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/linxira-zeta-terminal.desktop" <<'DESKTOP'
-[Desktop Entry]
-Name=Zeta Terminal
-Comment=Zeta Terminal — TSP presentation surface
-Exec=zeta-terminal %U
-Terminal=false
-Type=Application
-Icon=utilities-terminal
-Categories=Development;Utility;TerminalEmulator;
-StartupWMClass=Zeta Terminal
-DESKTOP
-
-  install -Dm644 /dev/stdin "$pkgdir/usr/share/licenses/$pkgname/LICENSE" <<'LICENSE'
-Zeta Terminal is distributed under the Apache License 2.0.
-See https://github.com/Linxira-OS/linxira-zeta/blob/main/terminal/LICENSE
-LICENSE
+  install -Dm644 "$srcdir/linxira-zeta-terminal.desktop" \
+    "$pkgdir/usr/share/applications/linxira-zeta-terminal.desktop"
+  install -Dm644 "$srcdir/linxira-zeta-terminal.png" \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/linxira-zeta-terminal.png"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
