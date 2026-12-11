@@ -3,7 +3,7 @@
 # Go host, the renderer/wavesrv dist, and a matching zetacode CLI; GTK4 and
 # WebKitGTK 6.0 come from the system. No Electron and no AppImage.
 pkgname=linxira-zeta-terminal
-pkgver=1.5.25
+pkgver=1.5.26
 pkgrel=1
 pkgdesc='Zeta Terminal — TSP presentation surface for Linxira Zeta (MyGo host)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=(
   "linxira-zeta-terminal.desktop::https://github.com/Linxira-OS/linxira-zeta/releases/download/zeta-terminal-v${pkgver}/linxira-zeta-terminal.desktop"
   "linxira-zeta-terminal.png::https://github.com/Linxira-OS/linxira-zeta/releases/download/zeta-terminal-v${pkgver}/linxira-zeta-terminal.png"
 )
-sha256sums=('192022de97e86a5020314f1907129f984d90e9cbd4a3c7079757f24ce54171ba'
+sha256sums=('c63c546aa744c7943360ab2db6f55cef1bd58504334b92c263107b083f76beb0'
             '37876960d6a4887ad1d84bd97a8800d8f6deea76712ba8683306105148326ed3'
             'b6dc99c2d7e482ccd67f03bbb45014ce297b8311a3f1b256ee93a1edfd8318a2')
 
