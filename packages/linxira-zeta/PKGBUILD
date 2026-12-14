@@ -5,19 +5,19 @@
 # upgrades in place and the old desktop/WebUI/Rust GUI packages are removed.
 #
 # Components stay separately packaged: the CLI, the IDE, and Zeta Terminal
-# (MyGo host, ADR-0124). Exact versions keep a pacman transaction from mixing
-# suite releases.
+# (MyGo host, ADR-0124). The meta version is its own rolling format: it must not
+# move with any one component, or a suite bump would again freeze the others.
 
 pkgname=linxira-zeta
-pkgver=1.5.25
+pkgver=20261214
 pkgrel=1
 pkgdesc='Linxira Zeta suite: zetacode, zetaide and Zeta Terminal'
 arch=('any')
 url='https://github.com/Linxira-OS/linxira-zeta'
 license=('MIT')
-# c-bin and Terminal follow the 1.5.25 line. The IDE remains on the last
-# root-release component (1.5.20) until a rebuilt zetaide release exists.
-depends=('linxira-zeta-c-bin>=1.5.25' 'linxira-zeta-ide>=1.5.20' 'linxira-zeta-terminal>=1.5.25')
+# Independent floors: c-bin follows its own release line, the IDE track waits
+# for zetaide-v* assets, and Terminal follows zeta-terminal-v*.
+depends=('linxira-zeta-c-bin>=1.5.28' 'linxira-zeta-ide>=1.5.20' 'linxira-zeta-terminal>=1.5.25')
 # Old surfaces this name replaces on pacman -Syu. `linxira-zeta` itself is the
 # same package id, so the old desktop payload is removed by the normal upgrade.
 conflicts=('linxira-zetawork' 'zetabin' 'linxira-zeta-desktop-bin' 'linxira-zeta-editor')
