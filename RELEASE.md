@@ -31,7 +31,7 @@ Server = https://linxira-os.github.io/linxira-packages/$arch
 SigLevel = Required DatabaseOptional
 ```
 
-- 密钥指纹(发布文档固定):`E1A4155F457D1481CA85EE6BF9D157739534BC29`(主密钥)/ 签名子密钥 `D477286C296F1E1C35735E52B22DF3E636274191`
+- 密钥指纹(发布文档固定):`E1A4155F457D1481CA85EE6BF9D157739534BC29`(主密钥)/ 签名子密钥 `D477286C296F1E1C35735E52B22DF3E636274191`;两者均创建于 2026-08-04,到期 2027-08-04
 
 ## ISO 构建集成(规范化方向)
 
@@ -100,12 +100,22 @@ gpg --verify linxira-*.iso.sig linxira-*.iso
 
 | 密钥 | 用途 | 口令 | 存放 |
 |---|---|---|---|
-| 主密钥 `7CE0D31F...` | 证书/撤销/签发子密钥 | **有口令**(2026-08-04 起) | 构建机 `~/.gnupg-linxira` + 本地加密备份 `.keys/linxira-master-secret.asc` |
-| 签名子密钥 `31156EC1...` | 包/db 签名 | 与主密钥同链(签名需传口令) | 构建机 keyring + 本地 `.keys/linxira-signing-subkey.asc` |
+| 主密钥 `E1A4155F457D1481CA85EE6BF9D157739534BC29`(创建 2026-08-04,到期 2027-08-04) | 证书/撤销/签发子密钥 | **有口令** | 构建机 `~/.gnupg-linxira` + 本地加密备份 `.keys/linxira-master-secret.asc` |
+| 签名子密钥 `D477286C296F1E1C35735E52B22DF3E636274191`(创建 2026-08-04,到期 2027-08-04) | 包/db 签名 | 与主密钥同链(签名需传口令) | 构建机 keyring + 本地 `.keys/linxira-signing-subkey.asc` |
 | 公钥 `linxira.gpg` | 分发信任 | — | `linxira-keyring` 包 + 本仓库 |
+
+> **历史记录(旧代,已停用)**:`7CE0D31F...`(主密钥)/ `31156EC1...`(签名子密钥)是上一代密钥的指纹,已被上表当前密钥取代。仅保留作历史审计,不得用于签名、验签或写入 keyring。当前事实以 `linxira-keys/README.md` 和公钥文件 `linxira-keys/linxira.asc` 为准。
 
 - **自动化签名**(CI `publish-repo.sh`):需提供 `LINXIRA_GPG_PRIVATE_KEY` + `LINXIRA_GPG_FINGERPRINT` + `LINXIRA_GPG_PASSPHRASE` 三个 secret。
 - **主密钥口令**存放于本地 `.keys/master-passphrase.txt`(24 位随机)。**必须立即转移到密码管理器/离线介质**,本地副本仅作过渡。
 - 主密钥离线加密备份在 `.keys/linxira-master-secret.asc`(导入需口令)。
 - 轮换/撤销:使用主密钥 + 撤销证书(`openpgp-revocs.d/`)。签名子密钥泄露时,用主密钥签发新子密钥并吊销旧的。
 - 安全约定:签名密钥永不进入 ISO 源码树/公开镜像;CI secret 仅给签名子密钥 + 口令。
+
+### 轮换日历
+
+- **2027-08-04**:当前主密钥与签名子密钥同日到期。到期前必须完成签名子密钥轮换,并发布携带新公钥的 `linxira-keyring`。
+- 轮换前提:同时持有**主密钥**与**撤销证书**;缺一不可。
+- 撤销证书位置以 `.recovery/` 下的恢复说明为准。当前工作区实际文件是 `.recovery/20261110/README.md`,其 §1 记载 `keys/plaintext-old-key-backup/linxira-revocation-certificate.rev`;该文件属于**旧代**密钥,使用前必须先核对指纹,不得直接套用到当前密钥。
+- 主流程:主密钥签发新签名子钥 → 更新本文件与 `linxira-keys/README.md` → 重建并发布 `linxira-keyring` → 用旧子钥签名最后一次 db → 吊销旧子钥。
+- **状态:轮换尚未完成。** 本文件只记录计划,不得据此声称轮换或吊销已执行。

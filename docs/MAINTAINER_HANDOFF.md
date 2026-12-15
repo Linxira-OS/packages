@@ -28,20 +28,28 @@ disabled until signing secrets and `linxira-keyring` are ready.
 
 ## Signing identity
 
-Identity:
+> **这是旧代密钥记录,不是当前签名身份。** 下列 `40F6E8F6…` / `1110…` 指纹与
+> `admin@linxira.org` 身份属于上一代密钥,已不再用于新签名。当前发布签名密钥
+> 以 `linxira-keys/README.md`(<https://github.com/Linxira-OS/linxira-keys>)
+> 与公钥 `linxira-keys/linxira.asc` 为准:主密钥
+> `E1A4155F457D1481CA85EE6BF9D157739534BC29`,签名子密钥
+> `D477286C296F1E1C35735E52B22DF3E636274191`,均创建于 2026-08-04、到期
+> 2027-08-04。签名前必须用实际公钥核对指纹。
+
+Legacy identity (previous generation):
 
 ```text
 Linxira OS Package Signing <admin@linxira.org>
 ```
 
-Primary certification key:
+Legacy primary certification key:
 
 ```text
 40F6 E8F6 863C AF88 0D92  3DB6 DA68 2900 7D77 0436
 Expires: 2036-07-11
 ```
 
-Package signing subkey:
+Legacy package signing subkey:
 
 ```text
 1110 38D9 5862 7BDC AC00  BEF9 C79B 1927 93F5 6DC6
@@ -61,6 +69,8 @@ Do not reinstall the maintainer workstation until all of these are true:
 3. At least one external copy has been decrypted and its archive inspected.
 4. The archive password is stored separately from the archive.
 5. The primary fingerprint above has been recorded outside the workstation.
+   (That is the legacy `40F6E8F6…` fingerprint. The current release key is
+   documented in `linxira-keys/README.md`; record both before rebuilding.)
 
 The expected encrypted archive filename is:
 
