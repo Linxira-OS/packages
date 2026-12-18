@@ -5,7 +5,7 @@
 
 pkgname=linxira-zeta-c-bin
 pkgver=1.5.33
-pkgrel=1
+pkgrel=2
 pkgdesc='Zeta coding agent CLI (zeta-c) — upstream release binary'
 arch=('x86_64')
 url='https://github.com/Linxira-OS/linxira-zeta'
@@ -17,7 +17,7 @@ source=("zeta-cli-linux-x64::https://github.com/Linxira-OS/linxira-zeta/releases
 "LICENSE::https://github.com/Linxira-OS/linxira-zeta/releases/download/v${pkgver}/LICENSE"
 )
 # assets 模式: sha256 由 scripts/sync-upstream.py 从上游 SHA256SUMS.txt 自动回填
-sha256sums=('d89cbc0b40ca1597b697646f765221739b0c93ab60deeb9cc62eed153c761663'
+sha256sums=('8651878b7c2b6c4027bc6645d6a3c66e50aca1f9160ae02baa5ebcd79f7075ad'
 '6fb7a5b7454a988650145069544a36d17aa67a47021b8edd01e3f71d6f1ee5e0'
 )
 
