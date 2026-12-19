@@ -8,6 +8,14 @@ workspace=${1:-/workspace}
 mirror=${ALARM_MIRROR:-https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm}
 
 printf 'Server = %s/$arch/$repo\n' "$mirror" > /etc/pacman.d/mirrorlist
+
+# pacman 7.x download sandbox uses Landlock + the unprivileged alpm user,
+# which is not available in an unprivileged Docker container.
+sed -i '/^DownloadUser[[:space:]]*=/d' /etc/pacman.conf
+if ! grep -q '^DisableSandbox' /etc/pacman.conf; then
+  sed -i '/^\[options\]/a DisableSandbox\nDisableSandboxFilesystem\nDisableSandboxSyscalls' /etc/pacman.conf
+fi
+
 if ! pacman-key --list-keys > /dev/null 2>&1; then
   pacman-key --init
   pacman-key --populate archlinuxarm
