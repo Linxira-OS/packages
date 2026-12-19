@@ -22,7 +22,14 @@
 
 ## [linxira] 仓库
 
-- URL:`https://linxira-os.github.io/linxira-packages/x86_64`
+- URL:按架构发布两份目录树:`https://linxira-os.github.io/linxira-packages/x86_64`
+  与 `https://linxira-os.github.io/linxira-packages/aarch64`
+- 架构矩阵:除 Zeta 套件(`linxira-zeta*`,仅 x86_64,走独立 `zeta-repo` Release)外,
+  21 个包都进入两个架构树;其中 17 个 `arch=('any')` 共享产物,4 个架构相关包
+  (`calamares`、`linxira-bio-sdk`、`linxira-hwd-detector`、`shelly`)分别在 x86_64 与
+  Arch Linux ARM aarch64 环境中原生构建。`packages.yml` 的 `arm-build` 用 GitHub
+  `ubuntu-24.04-arm` runner 与官方 ALARM rootfs 构建，`verify-arm-repo` 用 `repo-add`
+  和 `pacman -Sp` 验证 21 包 aarch64 仓库数据库与依赖解析后才允许发布。
 - 启用方式:先装 `linxira-keyring`(信任发布密钥),再在 `/etc/pacman.conf` 添加:
 
 ```
