@@ -40,7 +40,7 @@ chmod 440 /etc/sudoers.d/builder
 artifacts_dir="$workspace/arm-artifacts"
 install -d -o builder -g builder "$artifacts_dir"
 
-for package in calamares linxira-bio-sdk linxira-hwd-detector shelly; do
+for package in shelly calamares linxira-bio-sdk linxira-hwd-detector; do
   echo "==> building $package for aarch64"
   package_dir="$workspace/packages/$package"
   chown -R builder:builder "$package_dir"

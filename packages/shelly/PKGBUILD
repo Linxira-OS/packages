@@ -59,6 +59,7 @@ sha256sums=(
 )
 
 prepare() {
+  set -x
   cd "${srcdir}/Shelly-ALPM-${_commit}"
 
   # 2026-10-24(审计 G3): 上游 GPL-3.0 文本与"已被 Linxira 修改"的说明必须随包
@@ -72,6 +73,7 @@ prepare() {
     Shelly.Gtk/Services Shelly.Gtk/Windows Shelly.Gtk/UiFiles
   ! grep -q 'GetRequiredService<IIConDownloadService>().DownloadAndUnpackIcons' Shelly.Gtk/Program.cs
   ! grep -R -q 'check-updates.*-al' Shelly.Gtk Shelly.Notifications/src
+  set +x
 }
 
 build() {
