@@ -38,7 +38,7 @@ if ! pacman-key --list-keys > /dev/null 2>&1; then
 fi
 
 pacman -Syu --noconfirm
-pacman -S --noconfirm base-devel git sudo curl icu krb5
+pacman -S --noconfirm base-devel git sudo curl icu krb5 xz zstd
 
 # Arch Linux ARM does not package dotnet-sdk-10.0. Install the official
 # Microsoft .NET 10 arm64 SDK so shelly can publish its linux-arm64 AOT apps.
@@ -62,6 +62,15 @@ for package in shelly calamares linxira-bio-sdk linxira-hwd-detector; do
   # Set PKGDEST explicitly: Arch Linux ARM's makepkg.conf may point elsewhere.
   su -s /bin/bash builder -c \
     "cd '$package_dir' && PKGDEST='$artifacts_dir' makepkg --syncdeps --noconfirm --clean --cleanbuild"
+done
+
+# Arch Linux ARM's makepkg.conf defaults to .pkg.tar.xz. Repack to .zst so
+# both architectures publish the same package format expected by the
+# signing/upload jobs and repository tooling.
+shopt -s nullglob
+for archive in "$artifacts_dir"/*.pkg.tar.xz; do
+  xz -dc "$archive" | zstd -q -T0 -o "${archive%.xz}.zst"
+  rm -f "$archive"
 done
 
 ls -lh "$workspace/arm-artifacts"
