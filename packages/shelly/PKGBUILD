@@ -68,10 +68,19 @@ prepare() {
   install -Dm644 "${startdir}/UPSTREAM.md" "$pkgdir/usr/share/doc/$pkgname/UPSTREAM.md"
   git apply --no-index --ignore-space-change "${srcdir}/linxira-safety-policy.patch"
 
-  ! grep -R -q -E 'RunPrivilegedSystemCommandAsync|RemoveDbLockAsync|rm_db_lock_button|rm -f /var/lib/pacman/db\.lck' \
-    Shelly.Gtk/Services Shelly.Gtk/Windows Shelly.Gtk/UiFiles
-  ! grep -q 'GetRequiredService<IIConDownloadService>().DownloadAndUnpackIcons' Shelly.Gtk/Program.cs
-  ! grep -R -q 'check-updates.*-al' Shelly.Gtk Shelly.Notifications/src
+  if grep -R -q -E 'RunPrivilegedSystemCommandAsync|RemoveDbLockAsync|rm_db_lock_button|rm -f /var/lib/pacman/db\.lck' \
+    Shelly.Gtk/Services Shelly.Gtk/Windows Shelly.Gtk/UiFiles; then
+    echo "shelly prepare failed: unsafe privileged/lock/deletion path still present" >&2
+    return 1
+  fi
+  if grep -q 'GetRequiredService<IIConDownloadService>().DownloadAndUnpackIcons' Shelly.Gtk/Program.cs; then
+    echo "shelly prepare failed: automatic icon download path still present" >&2
+    return 1
+  fi
+  if grep -R -q 'check-updates.*-al' Shelly.Gtk Shelly.Notifications/src; then
+    echo "shelly prepare failed: unsafe check-updates arguments still present" >&2
+    return 1
+  fi
 }
 
 build() {
