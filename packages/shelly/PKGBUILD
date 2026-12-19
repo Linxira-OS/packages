@@ -59,7 +59,6 @@ sha256sums=(
 )
 
 prepare() {
-  set -x
   cd "${srcdir}/Shelly-ALPM-${_commit}"
 
   # 2026-10-24(审计 G3): 上游 GPL-3.0 文本与"已被 Linxira 修改"的说明必须随包
@@ -73,7 +72,6 @@ prepare() {
     Shelly.Gtk/Services Shelly.Gtk/Windows Shelly.Gtk/UiFiles
   ! grep -q 'GetRequiredService<IIConDownloadService>().DownloadAndUnpackIcons' Shelly.Gtk/Program.cs
   ! grep -R -q 'check-updates.*-al' Shelly.Gtk Shelly.Notifications/src
-  set +x
 }
 
 build() {
@@ -123,9 +121,18 @@ build() {
 
 check() {
   cd "${srcdir}/Shelly-ALPM-${_commit}"
-  dotnet test PackageManager.Tests/PackageManager.Tests.csproj -c Release --nologo
-  dotnet test Shelly.Cli.Tests/Shelly.Cli.Tests.csproj -c Release --nologo
-  dotnet test Shelly.Gtk.Tests/Shelly.Gtk.Tests.csproj -c Release --nologo
+
+  local test_runtime=()
+  if [[ "${CARCH:-}" == 'aarch64' ]]; then
+    # Upstream pins RuntimeIdentifier=linux-x64 + PublishAot in the app
+    # projects. On aarch64 the test host looks for managed assemblies under
+    # its own RID, so override both only for the test build.
+    test_runtime=(-p:RuntimeIdentifier=linux-arm64 -p:PublishAot=false)
+  fi
+
+  dotnet test PackageManager.Tests/PackageManager.Tests.csproj -c Release --nologo "${test_runtime[@]}"
+  dotnet test Shelly.Cli.Tests/Shelly.Cli.Tests.csproj -c Release --nologo "${test_runtime[@]}"
+  dotnet test Shelly.Gtk.Tests/Shelly.Gtk.Tests.csproj -c Release --nologo "${test_runtime[@]}"
 
   local config_home
   config_home=$(mktemp -d)
