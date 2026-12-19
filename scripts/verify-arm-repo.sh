@@ -5,15 +5,30 @@
 set -euo pipefail
 
 workspace=${1:-/workspace}
-mirror=${ALARM_MIRROR:-https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm}
 
-printf 'Server = %s/$arch/$repo\n' "$mirror" > /etc/pacman.d/mirrorlist
+if [[ -n "${ALARM_MIRROR:-}" ]]; then
+  mirrors=("$ALARM_MIRROR")
+else
+  mirrors=(
+    http://mirror.archlinuxarm.org
+    https://mirrors.aliyun.com/archlinuxarm
+    https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm
+  )
+fi
+server_lines=''
+for mirror in "${mirrors[@]}"; do
+  server_lines+="Server = $mirror/\$arch/\$repo"$'\n'
+done
+printf '%s' "$server_lines" > /etc/pacman.d/mirrorlist
 
 # pacman 7.x download sandbox uses Landlock + the unprivileged alpm user,
 # which is not available in an unprivileged Docker container.
 sed -i '/^DownloadUser[[:space:]]*=/d' /etc/pacman.conf
 if ! grep -q '^DisableSandbox' /etc/pacman.conf; then
   sed -i '/^\[options\]/a DisableSandbox\nDisableSandboxFilesystem\nDisableSandboxSyscalls' /etc/pacman.conf
+fi
+if ! grep -q '^DisableDownloadTimeout' /etc/pacman.conf; then
+  sed -i '/^\[options\]/a DisableDownloadTimeout' /etc/pacman.conf
 fi
 
 if ! pacman-key --list-keys > /dev/null 2>&1; then
@@ -55,10 +70,11 @@ cat > "$db/pacman.conf" << EOF
 [options]
 Architecture = aarch64
 SigLevel = Never
+DisableDownloadTimeout
 [core]
-Server = $mirror/\$arch/\$repo
+$server_lines
 [extra]
-Server = $mirror/\$arch/\$repo
+$server_lines
 [linxira]
 Server = file://$repo
 EOF
