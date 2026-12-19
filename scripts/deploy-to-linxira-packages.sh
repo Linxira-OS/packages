@@ -18,13 +18,14 @@ summary=${1:?用法: deploy-to-linxira-packages.sh "<发布说明>"}
 
 TARGET_REPO="Linxira-OS/linxira-packages"
 work="$(mktemp -d)"
-trap 'rm -rf "$work"' EXIT
+trap 'rm -rf "$work" || true' EXIT
 git clone --depth 1 \
   "https://x-access-token:${LINXIRA_CI_TOKEN}@github.com/${TARGET_REPO}.git" \
   "$work/repo"
 
 docker run --rm \
   -e LINXIRA_GPG_PRIVATE_KEY -e LINXIRA_GPG_FINGERPRINT -e LINXIRA_GPG_PASSPHRASE \
+  -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
   -v "$PWD:/workspace" -v "$work/repo:/target" \
   archlinux:base bash -euxo pipefail -c '
     pacman -Syu --noconfirm gnupg pacman >/dev/null
@@ -124,6 +125,10 @@ docker run --rm \
       )
       gpg --batch --armor --export "$FP" > "$dir/linxira.gpg"
     done
+
+    # The container runs as root; give the mounted clone back to the runner so
+    # host-side git cleanup and the EXIT trap can remove every generated file.
+    chown -R "$HOST_UID:$HOST_GID" /target
   '
 
 cd "$work/repo"
