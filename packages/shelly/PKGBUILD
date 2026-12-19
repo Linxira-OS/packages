@@ -4,7 +4,7 @@ pkgname=shelly
 pkgver=2.4.1.4
 pkgrel=2
 pkgdesc='Modern graphical package manager for Arch Linux'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 groups=('linxira')
 url='https://github.com/Seafoam-Labs/Shelly-ALPM'
 license=('GPL-3.0-only')
@@ -28,12 +28,16 @@ depends=(
 )
 makedepends=(
   clang
-  dotnet-sdk-10.0
   gettext
   meson
   ninja
   vala
 )
+# Arch Linux ARM has no dotnet-sdk-10.0 package. The aarch64 build environment
+# installs the official Microsoft .NET 10 arm64 SDK under /usr/share/dotnet.
+if [[ "${CARCH:-}" == 'x86_64' ]]; then
+  makedepends+=('dotnet-sdk-10.0')
+fi
 optdepends=(
   'base-devel: build AUR packages after explicit opt-in'
   'flatpak: manage Flatpak applications'
@@ -73,12 +77,29 @@ prepare() {
 build() {
   cd "${srcdir}/Shelly-ALPM-${_commit}"
 
-  dotnet restore Shelly.Cli/Shelly.Cli.csproj --runtime linux-x64 --nologo --disable-parallel
-  dotnet restore Shelly.Gtk/Shelly.Gtk.csproj --runtime linux-x64 --nologo --disable-parallel
-  dotnet publish Shelly.Cli/Shelly.Cli.csproj -c Release -o out-cli --no-restore --nologo \
-    -p:InstructionSet=x86-64
-  dotnet publish Shelly.Gtk/Shelly.Gtk.csproj -c Release -r linux-x64 -o out --no-restore --nologo \
-    -p:InstructionSet=x86-64
+  local dotnet_rid
+  local instruction=()
+  case "${CARCH:-}" in
+    x86_64)
+      dotnet_rid='linux-x64'
+      instruction=(-p:InstructionSet=x86-64)
+      ;;
+    aarch64)
+      dotnet_rid='linux-arm64'
+      ;;
+    *)
+      error "Unsupported architecture: ${CARCH:-unknown}"
+      ;;
+  esac
+
+  dotnet restore Shelly.Cli/Shelly.Cli.csproj --runtime "$dotnet_rid" --nologo --disable-parallel
+  dotnet restore Shelly.Gtk/Shelly.Gtk.csproj --runtime "$dotnet_rid" --nologo --disable-parallel
+  # Native AOT publish: pass the target RID explicitly so the linux-x64
+  # RuntimeIdentifier in Directory.Build.props cannot leak onto aarch64.
+  dotnet publish Shelly.Cli/Shelly.Cli.csproj -c Release -r "$dotnet_rid" -o out-cli --no-restore --nologo \
+    "${instruction[@]}"
+  dotnet publish Shelly.Gtk/Shelly.Gtk.csproj -c Release -r "$dotnet_rid" -o out --no-restore --nologo \
+    "${instruction[@]}"
   meson setup --buildtype=release --prefix=/usr build-notify Shelly.Notifications
   meson compile -C build-notify
 

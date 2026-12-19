@@ -121,6 +121,29 @@ if [[ -f packages/linxira-gaming-manager/PKGBUILD ]]; then
   fi
 fi
 
+# ARM/aarch64 支持范围（2026-12-19）：除 Zeta 套件外，21 个包都必须能在
+# aarch64 仓库发布：4 个架构相关包显式声明 aarch64，其余 17 个保持 arch=('any')。
+for pkg in calamares linxira-bio-sdk linxira-hwd-detector shelly; do
+  grep -Fq "arch=('x86_64' 'aarch64')" "packages/$pkg/PKGBUILD" || {
+    echo "$pkg must declare arch=('x86_64' 'aarch64') for the ARM repository" >&2
+    exit 1
+  }
+done
+for pkg in linxira-zeta linxira-zeta-c-bin linxira-zeta-ide linxira-zeta-terminal; do
+  if grep -Fq 'aarch64' "packages/$pkg/PKGBUILD"; then
+    echo "$pkg is intentionally x86_64-only (Zeta excluded from the ARM repo)" >&2
+    exit 1
+  fi
+done
+grep -Fq 'linux-arm64' packages/shelly/PKGBUILD || {
+  echo "shelly must publish the linux-arm64 runtime on aarch64" >&2
+  exit 1
+}
+! grep -Fq "'hwinfo'" packages/calamares/PKGBUILD || {
+  echo "calamares must not depend on hwinfo (unavailable on Arch Linux ARM and unused by 3.3.14)" >&2
+  exit 1
+}
+
 # 通用结构校验：语法 + 固定源(_commit)格式 + 校验和完整
 for package in packages/*/PKGBUILD; do
   bash -n "$package"

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Build the four arch-specific Linxira packages for aarch64 inside an Arch Linux
+# ARM rootfs (the workflow imports ArchLinuxARM-aarch64-latest.tar.gz as a
+# Docker image and runs this script as root). Zeta packages are built by their
+# own release pipeline and are intentionally excluded.
+set -euo pipefail
+
+workspace=${1:-/workspace}
+mirror=${ALARM_MIRROR:-https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm}
+
+printf 'Server = %s/$arch/$repo\n' "$mirror" > /etc/pacman.d/mirrorlist
+
+if ! pacman-key --list-keys > /dev/null 2>&1; then
+  pacman-key --init
+  pacman-key --populate archlinuxarm
+fi
+
+pacman -Syu --noconfirm
+pacman -S --noconfirm base-devel git sudo curl icu krb5
+
+# Arch Linux ARM does not package dotnet-sdk-10.0. Install the official
+# Microsoft .NET 10 arm64 SDK so shelly can publish its linux-arm64 AOT apps.
+if ! command -v dotnet > /dev/null 2>&1; then
+  curl -fsSL --retry 3 https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+  bash /tmp/dotnet-install.sh --channel 10.0 --architecture arm64 --install-dir /usr/share/dotnet
+  ln -sf /usr/share/dotnet/dotnet /usr/bin/dotnet
+fi
+dotnet --info | sed -n '1,14p'
+
+useradd --create-home builder 2> /dev/null || true
+printf 'builder ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/builder
+chmod 440 /etc/sudoers.d/builder
+install -d -o builder -g builder "$workspace/arm-artifacts"
+
+for package in calamares linxira-bio-sdk linxira-hwd-detector shelly; do
+  echo "==> building $package for aarch64"
+  package_dir="$workspace/packages/$package"
+  chown -R builder:builder "$package_dir"
+  su -s /bin/bash builder -c "cd '$package_dir' && makepkg --syncdeps --noconfirm --clean --cleanbuild"
+  cp -f "$package_dir"/*.pkg.tar.zst "$workspace/arm-artifacts/"
+done
+
+ls -lh "$workspace/arm-artifacts"

@@ -11,9 +11,40 @@ in [`docs/MAINTAINER_HANDOFF.md`](docs/MAINTAINER_HANDOFF.md).
 - `packages/`: one pinned PKGBUILD per Linxira-owned package or explicitly
   adopted source-built integration package
 - `scripts/check-boundaries.sh`: rejects accidental replacement of upstream
-  CachyOS packages and tool identities
-- `.github/workflows/packages.yml`: isolated Arch container build, signing,
-  `repo-add`, and GitHub Pages deployment
+  CachyOS packages and tool identities, and enforces the x86_64/aarch64 support
+  matrix (Zeta remains x86_64-only)
+- `scripts/build-arm-packages.sh`: builds the 4 aarch64-specific packages inside
+  an Arch Linux ARM rootfs
+- `scripts/verify-arm-repo.sh`: runs `repo-add` and pacman dependency resolution
+  against the full 21-package aarch64 set and Arch Linux ARM core/extra
+- `.github/workflows/packages.yml`: isolated Arch + Arch Linux ARM container
+  builds, verification, signing, multi-architecture `repo-add`, and GitHub Pages
+  deployment
+
+## Architectures
+
+The `[linxira]` repository publishes two architecture trees from the same
+21 non-Zeta packages:
+
+- **x86_64**: all 21 packages.
+- **aarch64**: 17 `arch=('any')` packages (architecture-independent, shared
+  artifacts) plus 4 packages rebuilt natively on Arch Linux ARM:
+  `calamares`, `linxira-bio-sdk`, `linxira-hwd-detector`, and `shelly`.
+
+Zeta (`linxira-zeta*`) is x86_64-only and is published through its own
+`zeta-repo` release, not the main repository. The ARM build runs on GitHub's
+native `ubuntu-24.04-arm` runners inside an imported Arch Linux ARM rootfs;
+`aarch64` packages are indexed and dependency-resolved with pacman during CI
+before publication. Arch Linux ARM does not ship `dotnet-sdk-10.0`; the ARM
+build installs the official Microsoft .NET 10 arm64 SDK for Shelly only.
+
+Repository URLs:
+
+```ini
+[linxira]
+SigLevel = Required DatabaseOptional
+Server = https://linxira-os.github.io/linxira-packages/$arch
+```
 
 ## Trust model
 

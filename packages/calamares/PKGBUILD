@@ -4,12 +4,11 @@ pkgname=calamares
 pkgver=3.3.14
 pkgrel=19
 pkgdesc='Distribution-independent graphical system installer framework'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://calamares.io/'
 license=('BSD-2-Clause' 'CC0-1.0' 'CC-BY-4.0' 'GPL-3.0-or-later' 'LGPL-3.0-or-later' 'LGPL-2.1-only' 'MIT')
 depends=(
   'boost-libs'
-  'hwinfo'
   'kconfig'
   'kcoreaddons'
   'kcrash'
