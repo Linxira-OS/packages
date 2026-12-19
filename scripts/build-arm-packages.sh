@@ -37,14 +37,16 @@ dotnet --info | sed -n '1,14p'
 useradd --create-home builder 2> /dev/null || true
 printf 'builder ALL=(ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/builder
 chmod 440 /etc/sudoers.d/builder
-install -d -o builder -g builder "$workspace/arm-artifacts"
+artifacts_dir="$workspace/arm-artifacts"
+install -d -o builder -g builder "$artifacts_dir"
 
 for package in calamares linxira-bio-sdk linxira-hwd-detector shelly; do
   echo "==> building $package for aarch64"
   package_dir="$workspace/packages/$package"
   chown -R builder:builder "$package_dir"
-  su -s /bin/bash builder -c "cd '$package_dir' && makepkg --syncdeps --noconfirm --clean --cleanbuild"
-  cp -f "$package_dir"/*.pkg.tar.zst "$workspace/arm-artifacts/"
+  # Set PKGDEST explicitly: Arch Linux ARM's makepkg.conf may point elsewhere.
+  su -s /bin/bash builder -c \
+    "cd '$package_dir' && PKGDEST='$artifacts_dir' makepkg --syncdeps --noconfirm --clean --cleanbuild"
 done
 
 ls -lh "$workspace/arm-artifacts"
