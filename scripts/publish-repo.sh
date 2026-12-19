@@ -38,7 +38,7 @@ if (( ${#staged[@]} == 0 )); then
 fi
 
 for package in "${staged[@]}"; do
-  arch=$(pacman -Qip "$package" | awk -F': ' '$1 == "Architecture" { print $2; exit }')
+  arch=$(pacman -Qip "$package" | awk '$1 == "Architecture" { print $3; exit }')
   case "$arch" in
     any)
       cp -f "$package" "$repo_dir/x86_64/"

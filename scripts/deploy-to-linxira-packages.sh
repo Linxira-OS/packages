@@ -37,7 +37,7 @@ docker run --rm \
 
     sign() { gpg --batch --pinentry-mode loopback --passphrase "$LINXIRA_GPG_PASSPHRASE" \
                    --yes --local-user "$FP" --detach-sign "$1"; }
-    pkg_arch() { pacman -Qip "$1" | awk -F": " "\$1 == \"Architecture\" { print \$2; exit }"; }
+    pkg_arch() { pacman -Qip "$1" | awk "\$1 == \"Architecture\" { print \$3; exit }"; }
     pkg_name() { pacman -Qp "$1" | awk "{print \$1; exit}"; }
 
     install -d /target/x86_64 /target/aarch64

@@ -33,7 +33,7 @@ done
 
 repo=$(mktemp -d)
 while IFS= read -r -d '' package; do
-  arch=$(pacman -Qip "$package" | awk -F': ' '$1 == "Architecture" { print $2; exit }')
+  arch=$(pacman -Qip "$package" | awk '$1 == "Architecture" { print $3; exit }')
   case "$arch" in
     any | aarch64) cp -f "$package" "$repo/" ;;
   esac
