@@ -22,8 +22,8 @@
 
 ## [linxira] 仓库
 
-- URL:按架构发布两份目录树:`https://linxira-os.github.io/linxira-packages/x86_64`
-  与 `https://linxira-os.github.io/linxira-packages/aarch64`
+- URL:按架构发布两份目录树:`https://linxira.github.io/linxira-packages/x86_64`
+  与 `https://linxira.github.io/linxira-packages/aarch64`
 - 架构矩阵:除 Zeta 套件(`linxira-zeta*`,仅 x86_64,走独立 `zeta-repo` Release)外,
   21 个包都进入两个架构树;其中 17 个 `arch=('any')` 共享产物,4 个架构相关包
   (`calamares`、`linxira-bio-sdk`、`linxira-hwd-detector`、`shelly`)分别在 x86_64 与
@@ -34,7 +34,7 @@
 
 ```
 [linxira]
-Server = https://linxira-os.github.io/linxira-packages/$arch
+Server = https://linxira.github.io/linxira-packages/$arch
 SigLevel = Required DatabaseOptional
 ```
 

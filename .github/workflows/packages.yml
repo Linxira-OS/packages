@@ -328,7 +328,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # 与主仓同域(linxira-os.github.io): github.com 直连在部分网络会超时,
+          # 与主仓同域(linxira.github.io): github.com 直连在部分网络会超时,
           # 独立 Release 仓只能作为回退 Server。zeta 包不进 git 镜像(>100MB)。
           install -d public/zeta/x86_64
           gh release download zeta-repo --pattern '*' --dir public/zeta/x86_64 --clobber

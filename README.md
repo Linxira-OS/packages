@@ -43,7 +43,7 @@ Repository URLs:
 ```ini
 [linxira]
 SigLevel = Required DatabaseOptional
-Server = https://linxira-os.github.io/linxira-packages/$arch
+Server = https://linxira.github.io/linxira-packages/$arch
 ```
 
 ## Trust model
@@ -68,7 +68,7 @@ After the key is configured, run the `Build and publish packages` workflow with
 ```ini
 [linxira]
 SigLevel = Required DatabaseOptional
-Server = https://linxira-os.github.io/packages/$arch
+Server = https://linxira.github.io/packages/$arch
 ```
 
 Do not add this stanza to an ISO until `linxira-keyring` is built from the

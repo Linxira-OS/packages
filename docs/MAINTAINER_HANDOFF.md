@@ -145,7 +145,7 @@ The intended repository URL is:
 ```ini
 [linxira]
 SigLevel = Required DatabaseOptional
-Server = https://linxira-os.github.io/packages/$arch
+Server = https://linxira.github.io/packages/$arch
 ```
 
 Do not add this repository to an ISO before the public keyring package is
