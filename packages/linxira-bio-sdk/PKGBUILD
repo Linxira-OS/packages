@@ -6,14 +6,14 @@ pkgrel=1
 pkgdesc='Linxira Bio SDK - local-first bioinformatics toolkit (CLI + engine)'
 arch=('x86_64' 'aarch64')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-bio-sdk'
+url='https://github.com/Linxira/linxira-bio-sdk'
 license=('AGPL-3.0-or-later')
 depends=('gcc-libs')
 makedepends=('rust' 'clang' 'mold')
 options=('!strip' '!debug')  # bio-cli 构建产物无调试符号, makepkg strip 索引会报错
 
 _commit=b43fc885fc8e74a8cb5a239a970b08cff543b2c3
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('74f07eb6330b4d5acf42482553c5ff6e6335d412142cc8622e1b2f749b0fbda4')
 
 build() {

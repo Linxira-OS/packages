@@ -68,7 +68,7 @@ SigLevel = Required DatabaseOptional
 
 ```bash
 # 1. 拉取构建配方(所有自研包 PKGBUILD + 边界校验 + 发布脚本)
-git clone https://github.com/Linxira-OS/packages.git
+git clone https://github.com/Linxira/packages.git
 cd packages
 
 # 2. 构建单个包(自动从 codeload 拉取固定 commit 源码 + sha256 校验)
@@ -95,8 +95,8 @@ LINXIRA_GPG_FINGERPRINT=D477286C296F1E1C35735E52B22DF3E636274191 \
 下载校验示例:
 
 ```bash
-curl -L -O https://github.com/Linxira-OS/<repo>/releases/download/<tag>/linxira-*.iso
-curl -L -O https://github.com/Linxira-OS/<repo>/releases/download/<tag>/linxira-*.iso.sig
+curl -L -O https://github.com/Linxira/<repo>/releases/download/<tag>/linxira-*.iso
+curl -L -O https://github.com/Linxira/<repo>/releases/download/<tag>/linxira-*.iso.sig
 gpg --keyserver keyserver.ubuntu.com --recv-keys E1A4155F457D1481CA85EE6BF9D157739534BC29
 gpg --verify linxira-*.iso.sig linxira-*.iso
 ```

@@ -6,7 +6,7 @@ name: Upstream sync (daily)
 #
 # 合并约定：请用 **squash merge**（默认标题即含 chore(bump)，发布链靠它判定）。
 # 合并后 push 触发 packages.yml 全量构建；commit message 含 chore(bump) 时
-# publish job 会自动签名发布并同步到 Linxira-OS/linxira-packages 打 Release。
+# publish job 会自动签名发布并同步到 Linxira/linxira-packages 打 Release。
 #
 # 注意：GitHub 对连续 60 天无活动的仓库会自动停用 schedule workflow；
 # 长期没有 bump 时在 Actions 页手动 Run一次即可保持启用。

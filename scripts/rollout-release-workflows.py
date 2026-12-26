@@ -76,7 +76,7 @@ def gh_api(method: str, path: str, payload: dict | None = None) -> dict:
 
 def file_sha(repo: str, branch: str, path: str) -> str | None:
     try:
-        return gh_api("GET", f"/repos/Linxira-OS/{repo}/contents/{path}?ref={branch}").get("sha")
+        return gh_api("GET", f"/repos/Linxira/{repo}/contents/{path}?ref={branch}").get("sha")
     except RuntimeError:
         return None
 
@@ -91,7 +91,7 @@ def put_file(repo: str, branch: str, path: str, content: str, message: str) -> N
     sha = file_sha(repo, branch, path)
     if sha:
         payload["sha"] = sha
-    gh_api("PUT", f"/repos/Linxira-OS/{repo}/contents/{path}", payload)
+    gh_api("PUT", f"/repos/Linxira/{repo}/contents/{path}", payload)
     print(f"  wrote {path}")
 
 
@@ -109,7 +109,7 @@ for repo in only:
         # paths:["VERSION"], 首次铺开永远不会自动触发(2026-08 rollout 的 5 个仓因此
         # 无 Release)。补一次 dispatch; 工作流对已存在的 tag 幂等跳过。
         gh_api("POST",
-               f"/repos/Linxira-OS/{repo}/actions/workflows/release.yml/dispatches",
+               f"/repos/Linxira/{repo}/actions/workflows/release.yml/dispatches",
                {"ref": branch})
         print("  dispatched release workflow")
     except Exception as exc:

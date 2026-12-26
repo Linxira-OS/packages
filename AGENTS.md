@@ -22,7 +22,7 @@
 - `scripts/`:
   - `check-boundaries.sh` —— 语义边界 + 结构校验(CI `boundaries` job)。
   - `publish-repo.sh` —— 签名 + `repo-add` 建仓库。
-  - `deploy-to-linxira-packages.sh` —— 同步签名产物到 `Linxira-OS/linxira-packages` 并打 `sync-*` Release。
+  - `deploy-to-linxira-packages.sh` —— 同步签名产物到 `Linxira/linxira-packages` 并打 `sync-*` Release。
   - `sync-upstream.py` / `rollout-release-workflows.py` —— 上游 release 同步。
 - `.github/workflows/`:`packages.yml`(边界 → x86_64/ARM 构建 → aarch64 仓库解析验证 → 签名发布 → Pages)、`auto-bump.yml`(每日上游同步 PR + 自动 squash 合并)。
 - `scripts/build-arm-packages.sh` / `scripts/verify-arm-repo.sh` —— Arch Linux ARM aarch64 构建与仓库索引/依赖解析验证；`aarch64` 构建使用 GitHub `ubuntu-24.04-arm` runner 与官方 ALARM rootfs。

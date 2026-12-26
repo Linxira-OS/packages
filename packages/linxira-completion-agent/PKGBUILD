@@ -6,14 +6,14 @@ pkgrel=1
 pkgdesc='First-online completion workflow for Linxira OS'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-completion-agent'
+url='https://github.com/Linxira/linxira-completion-agent'
 license=('MIT')
 depends=('linxira-catalog' 'linxira-components' 'networkmanager' 'python' 'pyside6')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('appstream' 'desktop-file-utils')
 
 _commit=55cd9a3807736420bb7917b6047b259b9f89fb01
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('787955e1ea6850bb68877410891fd0fa441de19a38c7b27b49807f2a8b47d3d4')
 
 build() {

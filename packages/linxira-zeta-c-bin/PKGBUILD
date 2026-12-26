@@ -1,5 +1,5 @@
 # Maintainer: Linxira OS <admin@linxira.org>
-# Release-asset repackage: zeta-cli-linux-x64 由 Linxira-OS/linxira-zeta CI
+# Release-asset repackage: zeta-cli-linux-x64 由 Linxira/linxira-zeta CI
 # 构建上传，本包仅按 upstream-sync(assets 模式) 追踪版本与校验和。
 # sync-upstream 依据 source 目标名在 SHA256SUMS.txt 中匹配校验和。
 
@@ -8,13 +8,13 @@ pkgver=1.5.35
 pkgrel=1
 pkgdesc='Zeta coding agent CLI (zeta-c) — upstream release binary'
 arch=('x86_64')
-url='https://github.com/Linxira-OS/linxira-zeta'
+url='https://github.com/Linxira/linxira-zeta'
 license=('MIT')
 options=('!strip' '!debug')  # 上游预编译二进制: 无调试符号可分发, 避免 -debug 拆包 build-id 冲突
 provides=('zetacode')
 conflicts=('zetacode-bin')
-source=("zeta-cli-linux-x64::https://github.com/Linxira-OS/linxira-zeta/releases/download/v${pkgver}/zeta-cli-linux-x64"
-"LICENSE::https://github.com/Linxira-OS/linxira-zeta/releases/download/v${pkgver}/LICENSE"
+source=("zeta-cli-linux-x64::https://github.com/Linxira/linxira-zeta/releases/download/v${pkgver}/zeta-cli-linux-x64"
+"LICENSE::https://github.com/Linxira/linxira-zeta/releases/download/v${pkgver}/LICENSE"
 )
 # assets 模式: sha256 由 scripts/sync-upstream.py 从上游 SHA256SUMS.txt 自动回填
 sha256sums=('d6077c3b7d4f86a6f80e191d989d019345dcec4690e9acd3d87b7297eb427252'

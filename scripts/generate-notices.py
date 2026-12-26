@@ -132,7 +132,7 @@ def main() -> int:
     ]
     for p in sorted(linxira, key=lambda item: item["name"]):
         repo = p["repo"]
-        source = f"https://github.com/Linxira-OS/{repo}" if repo else "见包内说明"
+        source = f"https://github.com/Linxira/{repo}" if repo else "见包内说明"
         lines.append(
             f"| `{p['name']}` | {p['version']} | {', '.join(p['licenses']) or '见包内'} | {source} | {p['note']} |"
         )
@@ -140,7 +140,7 @@ def main() -> int:
         "",
         "## 修改过的上游项目",
         "",
-        "- **Calamares**（安装器）：在本仓库有补丁，源码与补丁见 `Linxira-OS/packages/packages/calamares`；"
+        "- **Calamares**（安装器）：在本仓库有补丁，源码与补丁见 `Linxira/packages/packages/calamares`；"
         "上游许可见 `/usr/share/licenses/calamares/LICENSES/`。",
         "- **Shelly**（软件中心）：上游 `Seafoam-Labs/Shelly-ALPM` GPL-3.0-only，本地补丁见包内 "
         "`/usr/share/doc/shelly/UPSTREAM.md`。",
@@ -178,10 +178,10 @@ GPL-3.0-only、linxira-update GPL-3.0-or-later、linxira-hooks GPL-3.0-or-later�
 linxira-bio-sdk AGPL-3.0-or-later、linxira-hwd-detector GPL-3.0-only）。按相应许可
 （GPLv3 §6 / AGPLv3 §13 / LGPLv3 §4）要求，提供完整对应的源码：
 
-- Linxira 自有/派生组件的源码: 各仓库 https://github.com/Linxira-OS/<repo>
+- Linxira 自有/派生组件的源码: 各仓库 https://github.com/Linxira/<repo>
   （具体仓库与许可见同目录 THIRD-PARTY-NOTICES.md 与 license-manifest.json，
   构建使用精确的 tag/commit，见仓库历史）。
-- 修改过的上游组件: Calamares 补丁与打包脚本见 Linxira-OS/packages；
+- 修改过的上游组件: Calamares 补丁与打包脚本见 Linxira/packages；
   Shelly 补丁见 /usr/share/doc/shelly/UPSTREAM.md。
 - Arch Linux 基础包源码: 见 https://archlinux.org/packages/ 对应版本，或
   https://archive.archlinux.org/ 的源码包/构建清单。

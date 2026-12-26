@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc='Configuration and diagnostics CLI for Linxira OS'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-config-hub'
+url='https://github.com/Linxira/linxira-config-hub'
 license=('MIT')
 depends=(
   'bash' 'coreutils' 'curl' 'gawk' 'grep' 'iproute2' 'jq' 'pacman'
@@ -28,7 +28,7 @@ optdepends=(
 checkdepends=('python' 'desktop-file-utils')
 
 _commit=05a0586d421b50fdcfc4d75e98a06ec84ec7ddbf
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('b166d66e9ba7cb188a9cc4d6dc987d006fde1486506d78ea20d12e782eae6a1f')
 
 check() {

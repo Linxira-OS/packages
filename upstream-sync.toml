@@ -17,71 +17,71 @@
 
 [[track]]
 package = "linxira-artwork"
-repo = "Linxira-OS/linxira-artwork"
+repo = "Linxira/linxira-artwork"
 
 [[track]]
 package = "linxira-catalog"
-repo = "Linxira-OS/linxira-catalog"
+repo = "Linxira/linxira-catalog"
 
 [[track]]
 package = "linxira-completion-agent"
-repo = "Linxira-OS/linxira-completion-agent"
+repo = "Linxira/linxira-completion-agent"
 
 [[track]]
 package = "linxira-component-manager"
-repo = "Linxira-OS/linxira-component-manager"
+repo = "Linxira/linxira-component-manager"
 
 [[track]]
 package = "linxira-components"
-repo = "Linxira-OS/linxira-components"
+repo = "Linxira/linxira-components"
 
 [[track]]
 package = "linxira-config-hub"
-repo = "Linxira-OS/linxira-config-hub"
+repo = "Linxira/linxira-config-hub"
 
 [[track]]
 package = "linxira-crash-watch"
-repo = "Linxira-OS/linxira-crash-watch"
+repo = "Linxira/linxira-crash-watch"
 
 [[track]]
 package = "linxira-gaming-manager"
-repo = "Linxira-OS/linxira-gaming-manager"
+repo = "Linxira/linxira-gaming-manager"
 
 [[track]]
 package = "linxira-hardware-driver-manager"
-repo = "Linxira-OS/linxira-hardware-driver-manager"
+repo = "Linxira/linxira-hardware-driver-manager"
 
 [[track]]
 package = "linxira-bio-sdk"
-repo = "Linxira-OS/linxira-bio-sdk"
+repo = "Linxira/linxira-bio-sdk"
 
 [[track]]
 package = "linxira-hwd-detector"
-repo = "Linxira-OS/linxira-hwd-detector"
+repo = "Linxira/linxira-hwd-detector"
 
 [[track]]
 package = "linxira-package-center"
-repo = "Linxira-OS/linxira-package-center"
+repo = "Linxira/linxira-package-center"
 
 [[track]]
 package = "linxira-recovery-diagnostics"
-repo = "Linxira-OS/linxira-recovery-diagnostics"
+repo = "Linxira/linxira-recovery-diagnostics"
 
 [[track]]
 package = "linxira-update"
-repo = "Linxira-OS/linxira-update"
+repo = "Linxira/linxira-update"
 
 [[track]]
 package = "linxira-welcome"
-repo = "Linxira-OS/linxira-welcome"
+repo = "Linxira/linxira-welcome"
 
 [[track]]
 package = "linxira-wiki"
-repo = "Linxira-OS/linxira-wiki"
+repo = "Linxira/linxira-wiki"
 
 [[track]]
 package = "linxira-zeta-c-bin"
-repo = "Linxira-OS/linxira-zeta"
+repo = "Linxira/linxira-zeta"
 mode = "assets"
 # Zetacode line only. Do not let v19.* upstream tags (or component releases)
 # select a different release than the one that owns zeta-cli-linux-x64.
@@ -89,7 +89,7 @@ tag_pattern = '^v1\.[0-9]+\.[0-9]+$'
 
 [[track]]
 package = "linxira-zeta-ide"
-repo = "Linxira-OS/linxira-zeta"
+repo = "Linxira/linxira-zeta"
 mode = "assets"
 # Transitional pin: the last Zetacode release that carried zeta-ide-linux-x64
 # in the root release. Switch to zetaide-v* only after a rebuilt
@@ -98,7 +98,7 @@ tag_pattern = '^v1\.5\.20$'
 
 [[track]]
 package = "linxira-zeta-terminal"
-repo = "Linxira-OS/linxira-zeta"
+repo = "Linxira/linxira-zeta"
 mode = "assets"
 # Independent Terminal release; the package consumes the MyGo tar.zst
 # (ADR-0124) and is a hard dependency of the suite meta.
@@ -106,11 +106,11 @@ tag_pattern = '^zeta-terminal-v[0-9]+\.[0-9]+\.[0-9]+$'
 
 [[track]]
 package = "linxira-hooks"
-repo = "Linxira-OS/linxira-hooks"
+repo = "Linxira/linxira-hooks"
 
 [[track]]
 package = "linxira-kernel-manager"
-repo = "Linxira-OS/linxira-kernel-manager"
+repo = "Linxira/linxira-kernel-manager"
 
 # linxira-zeta is now the suite meta package (no upstream asset). Its version
 # moves with the Zeta release line, not an upstream desktop tarball. Its hard

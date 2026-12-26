@@ -30,7 +30,7 @@ pkgname=linxira-zeta-desktop-bin
 pkgver=1.1.27
 pkgrel=1
 arch=('x86_64')
-source=("zeta-desktop-${pkgver}-linux-x64.tar.gz::https://github.com/Linxira-OS/linxira-zeta/releases/download/v${pkgver}/zeta-desktop-${pkgver}-linux-x64.tar.gz")
+source=("zeta-desktop-${pkgver}-linux-x64.tar.gz::https://github.com/Linxira/linxira-zeta/releases/download/v${pkgver}/zeta-desktop-${pkgver}-linux-x64.tar.gz")
 sha256sums=('5ec8ab0150c803c444d57d43e437d02c5d92b48ee6eff9299e960b4547109c6d')
 
 package() {
@@ -43,7 +43,7 @@ pkgname=linxira-catalog
 pkgver=3.2.8
 pkgrel=1
 _commit=db6cd53b9ef76adba9a9af4119deede114e074d3
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('8669d683d4a8a8544a6b5c15c31f3b2ebb3cad36d9a87a7dee7af97d2fe70b6a')
 """
 
@@ -51,8 +51,8 @@ MULTI_ASSET_PKGBUILD = """\
 pkgname=linxira-zeta-c-bin
 pkgver=1.4.11
 pkgrel=1
-source=("zeta-cli-linux-x64::https://github.com/Linxira-OS/linxira-zeta/releases/download/v${pkgver}/zeta-cli-linux-x64"
-"LICENSE::https://github.com/Linxira-OS/linxira-zeta/releases/download/v${pkgver}/LICENSE"
+source=("zeta-cli-linux-x64::https://github.com/Linxira/linxira-zeta/releases/download/v${pkgver}/zeta-cli-linux-x64"
+"LICENSE::https://github.com/Linxira/linxira-zeta/releases/download/v${pkgver}/LICENSE"
 )
 sha256sums=('d66d2d2f23f06817d4e37be21463c5e7afb602c1f17e87163ea6d674be508287'
 'dc4eb64d767658a18fc64ea98344ac86365564196f61df33b76c5871fe3a844f'
@@ -95,7 +95,7 @@ class ScanOneTests(unittest.TestCase):
             pkgbuild = pathlib.Path(tmp) / "PKGBUILD"
             pkgbuild.write_text(ZETA_PKGBUILD, encoding="utf-8")
             row = mod.scan_one(FakeGitHub(), "linxira-zeta-desktop-bin",
-                               "Linxira-OS/linxira-zeta", pkgbuild, True, mode="assets")
+                               "Linxira/linxira-zeta", pkgbuild, True, mode="assets")
             text = pkgbuild.read_text(encoding="utf-8")
 
         self.assertEqual("bump", row["status"])
@@ -113,7 +113,7 @@ class ScanOneTests(unittest.TestCase):
             pkgbuild = pathlib.Path(tmp) / "PKGBUILD"
             pkgbuild.write_text(ZETA_PKGBUILD, encoding="utf-8")
             row = mod.scan_one(FakeGitHub(), "linxira-zeta-desktop-bin",
-                               "Linxira-OS/linxira-zeta", pkgbuild, False, mode="assets")
+                               "Linxira/linxira-zeta", pkgbuild, False, mode="assets")
             self.assertIn("pkgver=1.1.27", pkgbuild.read_text(encoding="utf-8"))
 
         self.assertEqual("bump", row["status"])
@@ -130,7 +130,7 @@ class ScanOneTests(unittest.TestCase):
             row = mod.scan_one(
                 FakeGitHub(tag="zetaide-v1.5.21"),
                 "linxira-zeta-ide",
-                "Linxira-OS/linxira-zeta",
+                "Linxira/linxira-zeta",
                 pkgbuild,
                 True,
                 mode="assets",
@@ -144,7 +144,7 @@ class ScanOneTests(unittest.TestCase):
             pkgbuild = pathlib.Path(tmp) / "PKGBUILD"
             pkgbuild.write_text(CODELOAD_PKGBUILD, encoding="utf-8")
             row = mod.scan_one(FakeGitHub(tag="v3.3.0"), "linxira-catalog",
-                               "Linxira-OS/linxira-catalog", pkgbuild, True, mode="codeload")
+                               "Linxira/linxira-catalog", pkgbuild, True, mode="codeload")
 
         self.assertEqual("bump", row["status"])
         self.assertTrue(row["applied"])
@@ -169,7 +169,7 @@ class AssetsChecksumTests(unittest.TestCase):
             pkgbuild = pathlib.Path(tmp) / "PKGBUILD"
             pkgbuild.write_text(MULTI_ASSET_PKGBUILD, encoding="utf-8")
             row = mod.scan_one(FakeGitHub(tag="v1.4.11", shas=shas),
-                               "linxira-zeta-c-bin", "Linxira-OS/linxira-zeta",
+                               "linxira-zeta-c-bin", "Linxira/linxira-zeta",
                                pkgbuild, True, mode="assets")
             text = pkgbuild.read_text(encoding="utf-8")
 
@@ -187,7 +187,7 @@ class AssetsChecksumTests(unittest.TestCase):
             pkgbuild = pathlib.Path(tmp) / "PKGBUILD"
             pkgbuild.write_text(MULTI_ASSET_PKGBUILD, encoding="utf-8")
             row = mod.scan_one(FakeGitHub(tag="v1.4.11", shas=current),
-                               "linxira-zeta-c-bin", "Linxira-OS/linxira-zeta",
+                               "linxira-zeta-c-bin", "Linxira/linxira-zeta",
                                pkgbuild, True, mode="assets")
             self.assertEqual(MULTI_ASSET_PKGBUILD,
                              pkgbuild.read_text(encoding="utf-8"))

@@ -12,11 +12,11 @@ name: Notify packages sync
 #     workflow_dispatch:
 #   jobs:
 #     notify:
-#       uses: Linxira-OS/packages/.github/workflows/notify-sync.yml@main
+#       uses: Linxira/packages/.github/workflows/notify-sync.yml@main
 #       secrets: inherit
 #
 # 需要的 secret：PACKAGES_SYNC_TOKEN
-#   fine-grained PAT，仅授予 Linxira-OS/packages 的 Contents: read/write；
+#   fine-grained PAT，仅授予 Linxira/packages 的 Contents: read/write；
 #   建议配置为组织级 secret 并对全部上游仓库可见，这样新仓库只需加调用文件。
 #
 # 为什么不在调用方直接跑同步：workflow_call 的并发组按调用方仓库隔离，
@@ -39,4 +39,4 @@ jobs:
       - name: Dispatch upstream sync to packages
         env:
           GH_TOKEN: ${{ secrets.PACKAGES_SYNC_TOKEN }}
-        run: gh api repos/Linxira-OS/packages/dispatches -f event_type=upstream-sync
+        run: gh api repos/Linxira/packages/dispatches -f event_type=upstream-sync

@@ -18,4 +18,4 @@
 
 ## 联系
 
-问题请提交到 <https://github.com/Linxira-OS/packages/issues>。
+问题请提交到 <https://github.com/Linxira/packages/issues>。

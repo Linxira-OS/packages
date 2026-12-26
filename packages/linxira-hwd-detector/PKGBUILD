@@ -14,7 +14,7 @@ pkgrel=3
 pkgdesc='Linxira hardware detection and driver configuration tool (full CHWD port)'
 arch=('x86_64' 'aarch64')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-hwd-detector'
+url='https://github.com/Linxira/linxira-hwd-detector'
 license=('GPL-3.0-only')
 depends=('pacman' 'pciutils' 'usbutils')
 makedepends=('rust' 'clang' 'pciutils' 'libusb')
@@ -22,7 +22,7 @@ checkdepends=('python')
 options=('!debug')
 
 _commit=52eeac0a0162a7c94166f3047a246745a822866f
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('b9bc84a4aec5279a1f603aeb02ae52a2a2ebb14cc5294b5f174d81bbd568f5f3')
 
 build() {

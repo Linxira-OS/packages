@@ -104,7 +104,7 @@ check() {
     "calamares-${pkgver}/src/modules/linxirasoftware/LinxiraSoftwareViewStep.cpp"
   grep -Fq 'QStringLiteral( "bounded" )' \
     "calamares-${pkgver}/src/modules/linxirasoftware/LinxiraSoftwareViewStep.cpp"
-  grep -Fq 'https://github.com/Linxira-OS/linxira-iso-direct/issues' \
+  grep -Fq 'https://github.com/Linxira/linxira-iso-direct/issues' \
     "calamares-${pkgver}/src/libcalamares/CalamaresAbout.cpp"
 }
 

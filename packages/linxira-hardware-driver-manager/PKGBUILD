@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc='Hardware driver reporting, fixed planning, and root-owned diagnostics for Linxira OS'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-hardware-driver-manager'
+url='https://github.com/Linxira/linxira-hardware-driver-manager'
 license=('MIT')
 depends=('linxira-hwd-detector' 'linxira-components>=0.7.0' 'pacman' 'python' 'python-dbus' 'pyside6')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
@@ -14,7 +14,7 @@ checkdepends=('appstream' 'desktop-file-utils')
 optdepends=('dkms: report DKMS module build status')
 
 _commit=ad81279419db0952c68be0122bf6cb67e82c501d
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('072f2ad7cbab72c22a83fefd9691e550c017f1717c8c67e61a13f1f7759c03cb')
 
 build() {

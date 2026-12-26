@@ -50,20 +50,20 @@ Windows 上 checkout 会产生 CRLF,makepkg 解析可能出错。本仓库已有
 
 ### 输入
 - 包名 `pkgname`(如 `linxira-catalog`)
-- 源码仓库 org/repo(如 `Linxira-OS/linxira-catalog`)
+- 源码仓库 org/repo(如 `Linxira/linxira-catalog`)
 - 分支(默认 `main`,但 artwork/hooks 是 `master`,shelly 是 `development`)
 
 ### 步骤
 
 1. **查源码仓库最新 commit**:
    ```bash
-   gh api repos/Linxira-OS/<repo>/branches/<branch> --jq .commit.sha
+   gh api repos/Linxira/<repo>/branches/<branch> --jq .commit.sha
    ```
    得到完整 40 位 SHA。
 
 2. **下载 tarball 算 sha256**(非 git source 的包):
    ```bash
-   curl -L "https://codeload.github.com/Linxira-OS/<repo>/tar.gz/<full_sha>" -o /tmp/tb.tar.gz
+   curl -L "https://codeload.github.com/Linxira/<repo>/tar.gz/<full_sha>" -o /tmp/tb.tar.gz
    sha256sum /tmp/tb.tar.gz | cut -d' ' -f1
    ```
    git source 的包(linxira-hooks)跳过此步,sha256 保持 `SKIP`。
@@ -98,7 +98,7 @@ Windows 上 checkout 会产生 CRLF,makepkg 解析可能出错。本仓库已有
 
 8. **等 CI**:
    ```bash
-   gh api "repos/Linxira-OS/packages/actions/runs?per_page=1" --jq '.workflow_runs[0] | "\(.status) \(.conclusion // \"running\")"'
+   gh api "repos/Linxira/packages/actions/runs?per_page=1" --jq '.workflow_runs[0] | "\(.status) \(.conclusion // \"running\")"'
    ```
    等 status=completed 且 conclusion=success。
 
@@ -130,12 +130,12 @@ grep 失败了。通常是 PKGBUILD 与脚本不同步。
 
 1. 查失败的 job id:
    ```bash
-   gh api repos/Linxira-OS/packages/actions/runs/<run_id>/jobs --jq '.jobs[] | select(.conclusion=="failure") | "\(.name) \(.id)"'
+   gh api repos/Linxira/packages/actions/runs/<run_id>/jobs --jq '.jobs[] | select(.conclusion=="failure") | "\(.name) \(.id)"'
    ```
 
 2. 拉日志,过滤关键错误:
    ```bash
-   gh api repos/Linxira-OS/packages/actions/jobs/<job_id>/logs 2>&1 | grep -E "==> ERROR|error\[|cannot find|not found|FAILED|exit code"
+   gh api repos/Linxira/packages/actions/jobs/<job_id>/logs 2>&1 | grep -E "==> ERROR|error\[|cannot find|not found|FAILED|exit code"
    ```
 
 3. 常见错误模式:
@@ -157,10 +157,10 @@ Arch 包名查询:https://archlinux.org/packages/ 搜头文件名。
 
 | 包 | 仓库 | 默认分支 |
 |---|---|---|
-| linxira-artwork | Linxira-OS/linxira-artwork | `master` |
-| linxira-hooks | Linxira-OS/linxira-hooks | `master` |
+| linxira-artwork | Linxira/linxira-artwork | `master` |
+| linxira-hooks | Linxira/linxira-hooks | `master` |
 | shelly | Seafoam-Labs/Shelly-ALPM | `development` |
-| 其他所有 linxira-* | Linxira-OS/linxira-* | `main` |
+| 其他所有 linxira-* | Linxira/linxira-* | `main` |
 | calamares | calamares/calamares | 用 release tag,不用分支 |
 
 ## 各包 source 模式速查

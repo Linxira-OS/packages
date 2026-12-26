@@ -178,14 +178,14 @@ official upstream releases:
 Merge bump PRs with **squash merge** so the commit subject keeps the
 `chore(bump)` marker: that marker auto-triggers the signing and publishing
 path in `packages.yml`, which additionally syncs artifacts to
-`Linxira-OS/linxira-packages` and cuts a `sync-*` release there
+`Linxira/linxira-packages` and cuts a `sync-*` release there
 (`scripts/deploy-to-linxira-packages.sh`). Regular pushes keep the previous
 behavior: build only, publish stays manual.
 
 Required secrets for the automatic publish leg:
 
 - `LINXIRA_CI_TOKEN`: PAT with `contents:write` on
-  `Linxira-OS/linxira-packages` (cross-repo push, release creation)
+  `Linxira/linxira-packages` (cross-repo push, release creation)
 - `LINXIRA_GPG_PRIVATE_KEY`, `LINXIRA_GPG_FINGERPRINT`,
   `LINXIRA_GPG_PASSPHRASE`: already documented above
 

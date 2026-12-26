@@ -8,19 +8,19 @@ contains no private keys, passwords, tokens, SSH keys, or signing secrets.
 
 | Purpose | Repository | Known-good revision |
 |---|---|---|
-| Package definitions and Pages publishing | https://github.com/Linxira-OS/packages | `main` |
-| Direct-Arch ISO profile | https://github.com/Linxira-OS/linxira-iso-direct | `74532c5` |
-| Linxira Welcome | https://github.com/Linxira-OS/linxira-welcome | `10b705d40761b01ef569e5abf1362ddac4b2c94d` |
-| Reviewed catalog | https://github.com/Linxira-OS/linxira-catalog | `62b141f2454cd1ed985b1b4a58c5c350dc3104ba` |
-| Transaction backend | https://github.com/Linxira-OS/linxira-components | `05ef463125fa8e935ad8dda555aebbce20bbb3bd` |
-| Config CLI | https://github.com/Linxira-OS/linxira-config-hub | `c41dd4ce621fe1d18744b1df599c8fa528d3cdc6` |
-| Package Center | https://github.com/Linxira-OS/linxira-package-center | `b3a807ff0116e8a51f995169ba16a69495ba13da` |
-| Canonical artwork | https://github.com/Linxira-OS/linxira-artwork | `614dfb33e4aec9fa96adff28a8fa077cad8a8901` |
-| Linxira pacman hooks | https://github.com/Linxira-OS/linxira-hooks | `25355105174646260fdb464cbdbe526055c825ae` |
+| Package definitions and Pages publishing | https://github.com/Linxira/packages | `main` |
+| Direct-Arch ISO profile | https://github.com/Linxira/linxira-iso-direct | `74532c5` |
+| Linxira Welcome | https://github.com/Linxira/linxira-welcome | `10b705d40761b01ef569e5abf1362ddac4b2c94d` |
+| Reviewed catalog | https://github.com/Linxira/linxira-catalog | `62b141f2454cd1ed985b1b4a58c5c350dc3104ba` |
+| Transaction backend | https://github.com/Linxira/linxira-components | `05ef463125fa8e935ad8dda555aebbce20bbb3bd` |
+| Config CLI | https://github.com/Linxira/linxira-config-hub | `c41dd4ce621fe1d18744b1df599c8fa528d3cdc6` |
+| Package Center | https://github.com/Linxira/linxira-package-center | `b3a807ff0116e8a51f995169ba16a69495ba13da` |
+| Canonical artwork | https://github.com/Linxira/linxira-artwork | `614dfb33e4aec9fa96adff28a8fa077cad8a8901` |
+| Linxira pacman hooks | https://github.com/Linxira/linxira-hooks | `25355105174646260fdb464cbdbe526055c825ae` |
 
 The package CI is known good at:
 
-https://github.com/Linxira-OS/packages/actions/runs/29335712348
+https://github.com/Linxira/packages/actions/runs/29335712348
 
 It builds independent packages and the dependency-ordered Linxira system
 software stack in fresh official Arch containers. The publish job remains
@@ -30,7 +30,7 @@ disabled until signing secrets and `linxira-keyring` are ready.
 
 > **这是旧代密钥记录,不是当前签名身份。** 下列 `40F6E8F6…` / `1110…` 指纹与
 > `admin@linxira.org` 身份属于上一代密钥,已不再用于新签名。当前发布签名密钥
-> 以 `linxira-keys/README.md`(<https://github.com/Linxira-OS/linxira-keys>)
+> 以 `linxira-keys/README.md`(<https://github.com/Linxira/linxira-keys>)
 > 与公钥 `linxira-keys/linxira.asc` 为准:主密钥
 > `E1A4155F457D1481CA85EE6BF9D157739534BC29`,签名子密钥
 > `D477286C296F1E1C35735E52B22DF3E636274191`,均创建于 2026-08-04、到期

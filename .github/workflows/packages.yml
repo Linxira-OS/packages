@@ -259,7 +259,7 @@ jobs:
           # "仓库整个消失"的窗口; 旧版本包文件也保留(可按版本重装)。
           if ! gh release view zeta-repo >/dev/null 2>&1; then
             gh release create zeta-repo --title "[linxira-zeta] pacman repo (rolling)" \
-              --notes "Rolling pacman repo for the Zeta suite. Server: https://github.com/Linxira-OS/packages/releases/download/zeta-repo"
+              --notes "Rolling pacman repo for the Zeta suite. Server: https://github.com/Linxira/packages/releases/download/zeta-repo"
           fi
           shopt -s nullglob
           # 1) 先传包文件
@@ -342,7 +342,7 @@ jobs:
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
-      - name: Sync signed repo to Linxira-OS/linxira-packages
+      - name: Sync signed repo to Linxira/linxira-packages
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)
         env:
           LINXIRA_CI_TOKEN: ${{ secrets.LINXIRA_CI_TOKEN }}

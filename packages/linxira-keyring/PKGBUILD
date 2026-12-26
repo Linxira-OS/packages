@@ -6,7 +6,7 @@ pkgrel=3
 pkgdesc='Linxira OS package signing keyring (trusted release key)'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-keyring'
+url='https://github.com/Linxira/linxira-keyring'
 license=('GPL-3.0-or-later')
 install=keyring.install
 

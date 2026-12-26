@@ -6,7 +6,7 @@ pkgrel=4
 pkgdesc='Catalog-bound transaction planning and receipt backend for Linxira OS'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-components'
+url='https://github.com/Linxira/linxira-components'
 license=('MIT')
 depends=(
   'btrfs-progs' 'dbus' 'linxira-catalog' 'linxira-hwd-detector' 'pacman' 'polkit'
@@ -15,7 +15,7 @@ depends=(
 checkdepends=('python-pytest')
 
 _commit=ba3cd22889779ad8b753e5aee672fc407858e19d
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('cf50ab2ba02f2cd33e1e086bebb36206c27b14b62f4983d864b5c454a6e6abde')
 
 check() {

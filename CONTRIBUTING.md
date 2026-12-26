@@ -29,7 +29,7 @@ packages/
 
 ```bash
 _commit=<40位SHA>
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('<tarball的sha256>')
 ```
 
@@ -93,7 +93,7 @@ cd packages/linxira-catalog
 makepkg -g
 
 # 方法 3:手动下载算
-curl -L "https://codeload.github.com/Linxira-OS/linxira-catalog/tar.gz/<commit>" -o /tmp/tarball.tar.gz
+curl -L "https://codeload.github.com/Linxira/linxira-catalog/tar.gz/<commit>" -o /tmp/tarball.tar.gz
 sha256sum /tmp/tarball.tar.gz
 ```
 

@@ -6,13 +6,13 @@ pkgrel=1
 pkgdesc='Canonical artwork and visual identity for Linxira OS'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-artwork'
+url='https://github.com/Linxira/linxira-artwork'
 # 2026-10-24(审计 G6): 品牌资产是"保留权利 + 仅随未修改的 Linxira 镜像/包再分发",
 # 不是 GPL。之前这里写 GPL-3.0-or-later 与 LICENSE/TRADEMARKS 冲突, 改为自定义许可。
 license=('custom:Linxira-Brand')
 
 _commit=7607db10d123f3c75d33890eea025dae33176e47
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('425d6f9672148fdee220b3684932e0b39e7e3f084b5945ecfc1e39bf0d021430')
 
 package() {

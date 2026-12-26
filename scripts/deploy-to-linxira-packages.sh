@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# 把刚构建+签名好的包增量发布到公开仓 Linxira-OS/linxira-packages 并打 Release。
+# 把刚构建+签名好的包增量发布到公开仓 Linxira/linxira-packages 并打 Release。
 #
 # 前置（由 packages.yml 的 publish job 提供）：
 #   - ./artifacts/            本轮构建产物（download-artifact 结果）
-#   - LINXIRA_CI_TOKEN        PAT，需对 Linxira-OS/linxira-packages 有 contents:write
+#   - LINXIRA_CI_TOKEN        PAT，需对 Linxira/linxira-packages 有 contents:write
 #   - LINXIRA_GPG_*           签名三件套（见 README「密钥」）
 #   - $1                      发布说明（取触发提交的 subject）
 #
@@ -16,7 +16,7 @@ set -euo pipefail
 : "${LINXIRA_GPG_PRIVATE_KEY:?}" "${LINXIRA_GPG_FINGERPRINT:?}" "${LINXIRA_GPG_PASSPHRASE:?}"
 summary=${1:?用法: deploy-to-linxira-packages.sh "<发布说明>"}
 
-TARGET_REPO="Linxira-OS/linxira-packages"
+TARGET_REPO="Linxira/linxira-packages"
 work="$(mktemp -d)"
 trap 'rm -rf "$work" || true' EXIT
 git clone --depth 1 \
@@ -147,7 +147,7 @@ cd x86_64
 GH_TOKEN="$LINXIRA_CI_TOKEN" gh release create "$tag" \
   --repo "$TARGET_REPO" --target "$(git -C .. rev-parse HEAD)" \
   --title "$tag" --notes "自动发布：${summary}
-来源：Linxira-OS/packages 的 \`chore(bump)\` 合并流水线。
+来源：Linxira/packages 的 \`chore(bump)\` 合并流水线。
 校验：\`sha256sum -c SHA256SUMS\`，验签指纹 E1A4155F457D1481CA85EE6BF9D157739534BC29。" \
   linxira.db linxira.db.sig linxira.db.tar.zst linxira.db.tar.zst.sig SHA256SUMS
 

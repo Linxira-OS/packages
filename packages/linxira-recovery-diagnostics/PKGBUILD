@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc='Read-only recovery readiness, repair planning, and support bundles for Linxira OS'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-recovery-diagnostics'
+url='https://github.com/Linxira/linxira-recovery-diagnostics'
 license=('MIT')
 depends=(
   'linxira-components>=0.4.0' 'pacman' 'python' 'python-dbus' 'pyside6'
@@ -21,7 +21,7 @@ optdepends=(
 )
 
 _commit=ed89270a23ee2637f9e932217de0982cfb959e98
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('918910e73abbadbfc4178d4751f48fb91b24914a21299271910b721483bee7ed')
 
 build() {

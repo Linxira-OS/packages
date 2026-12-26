@@ -27,7 +27,7 @@ CVE 等），**不等 Arch 官方仓库出修复包**：Linxira 第一时间以�
                      linxira-config advisory revert(自动还原备份)
 ```
 
-- 人工订阅：GitHub 原生 Atom（`https://github.com/Linxira-OS/<advisories>/releases.atom`），
+- 人工订阅：GitHub 原生 Atom（`https://github.com/Linxira/<advisories>/releases.atom`），
   零自建成本；每个通告一个 Release。
 - 机器通道：`advisories.json` + 分离签名 `.sig`，与 [linxira] 仓库同一 Pages
   体系发布（跟随 linxira-packages 的构建/发布流水线，或独立 advisories 仓库）。

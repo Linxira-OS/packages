@@ -11,8 +11,8 @@ index 771f91df..9f4bd961 100644
 +        "AboutData",
 +        "<strong>Linxira OS installer integration</strong><br/>"
 +        "Configured and maintained by Linxira OS contributors.<br/>"
-+        "<a href=\"https://github.com/Linxira-OS/linxira-iso-direct\">Source repository</a> | "
-+        "<a href=\"https://github.com/Linxira-OS/linxira-iso-direct/issues\">Report a problem</a> | "
++        "<a href=\"https://github.com/Linxira/linxira-iso-direct\">Source repository</a> | "
++        "<a href=\"https://github.com/Linxira/linxira-iso-direct/issues\">Report a problem</a> | "
 +        "<a href=\"https://linxira.github.io/linxira-wiki/\">Documentation</a><br/><br/>" );
 +
  static const char s_footer[]

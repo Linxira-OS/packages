@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc='Safe Plasma-native workstation control center for Linxira OS'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-welcome'
+url='https://github.com/Linxira/linxira-welcome'
 license=('MIT')
 depends=('python' 'pyside6' 'linxira-catalog')
 checkdepends=('appstream' 'desktop-file-utils')
@@ -27,7 +27,7 @@ optdepends=(
 )
 
 _commit=cd91c2165acbe5e47d8b16bd4c5c61832bce4738
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('23b5ac7ea72d6aa9ea35e48b21cee30e3ab12ca7ada383fdba2e6b80bc2d05a4')
 
 check() {

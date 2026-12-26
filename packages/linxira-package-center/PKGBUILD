@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc='Catalog-bound application and capability manager for Linxira OS'
 arch=('any')
 groups=('linxira')
-url='https://github.com/Linxira-OS/linxira-package-center'
+url='https://github.com/Linxira/linxira-package-center'
 license=('MIT')
 depends=(
   'python' 'pyside6' 'polkit'
@@ -15,7 +15,7 @@ depends=(
 checkdepends=('appstream' 'desktop-file-utils')
 
 _commit=a82a4ddd49a8752c11a2ef6242902f959e49babc
-source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira-OS/$pkgname/tar.gz/$_commit")
+source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/Linxira/$pkgname/tar.gz/$_commit")
 sha256sums=('44309f85ae72e0c3eb55a7a36a79da4f05ce0a7e1f3509d03ebf95b5af7592f1')
 
 check() {
